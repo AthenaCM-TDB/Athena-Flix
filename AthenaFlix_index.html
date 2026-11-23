@@ -1,0 +1,4025 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATHENA FLIX — Kho sản phẩm đáng bán cho Sales & Account</title>
+
+<style>
+:root{
+  --bg:#FFFFFF;
+  --panel:#FFFFFF;
+  --panel2:#FFFFFF;
+  --text:#232428;
+  --muted:#5A5C63;
+  --line:#D9D9D9;
+  --gold:#FCE205;
+  --gold2:#E37F00;
+  --red:#FF9000;
+  --max:1280px;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  line-height:1.5;
+}
+
+button,
+input{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+.container{
+  width:min(var(--max),calc(100% - 40px));
+  margin:auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(234,234,234,0.9);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(35,36,40,0.056);
+}
+
+.nav{
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+
+.logo{
+  font-weight:950;
+  letter-spacing:-1px;
+  font-size:23px;
+}
+
+.logo span{
+  color:var(--gold);
+}
+
+.nav-sub{
+  font-size:12px;
+  color:var(--muted);
+  margin-left:10px;
+}
+
+.nav-right{
+  display:flex;
+  gap:10px;
+}
+
+.nav-btn{
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--text);
+  border-radius:999px;
+  padding:10px 16px;
+  font-weight:700;
+}
+
+.nav-btn.primary{
+  background:var(--gold);
+  color:#232428;
+  border-color:var(--gold);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  padding:72px 0 42px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:before{
+  content:"";
+  position:absolute;
+  width:650px;
+  height:650px;
+  right:-220px;
+  top:-260px;
+  background:
+    radial-gradient(
+      circle,
+      rgba(252,226,5,0.17),
+      transparent 68%
+    );
+  pointer-events:none;
+}
+
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--gold2);
+  font-weight:800;
+  font-size:13px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+
+.dot{
+  width:8px;
+  height:8px;
+  background:var(--red);
+  border-radius:50%;
+  box-shadow:0 0 15px rgba(255,144,0,0.7);
+}
+
+h1{
+  font-size:clamp(48px,8vw,94px);
+  line-height:.92;
+  letter-spacing:-.065em;
+  margin:0;
+  max-width:950px;
+}
+
+.hero-copy{
+  max-width:700px;
+  color:#4A4C53;
+  font-size:17px;
+  margin:25px 0 28px;
+}
+
+.hero-copy strong{
+  color:#232428;
+}
+
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.cta{
+  border:0;
+  border-radius:12px;
+  padding:14px 20px;
+  font-weight:900;
+  background:var(--gold);
+  color:#232428;
+}
+
+.cta.alt{
+  background:var(--panel2);
+  color:#232428;
+  border:1px solid var(--line);
+}
+
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:32px;
+}
+
+.pill{
+  padding:8px 12px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  color:#4A4C53;
+  font-size:12px;
+  background:rgba(35,36,40,0.020);
+}
+
+/* =========================
+   SECTION
+========================= */
+
+.section{
+  padding:32px 0 58px;
+}
+
+.section-head{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:20px;
+}
+
+.section-title{
+  font-size:28px;
+  letter-spacing:-.035em;
+  margin:0;
+}
+
+.section-desc{
+  color:var(--muted);
+  font-size:14px;
+  margin:5px 0 0;
+}
+
+.section-link{
+  color:var(--gold2);
+  font-weight:800;
+  font-size:13px;
+}
+
+/* =========================
+   FEATURED
+========================= */
+
+.featured{
+  min-height:420px;
+  border:1px solid var(--line);
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+  background:
+    radial-gradient(
+      circle at 78% 28%,
+      rgba(252,226,5,0.28),
+      transparent 25%
+    ),
+    linear-gradient(
+      125deg,
+      #FEF6B4 0%,
+      #FFFFFF 55%,
+      #FEF6B4 100%
+    );
+}
+
+.featured-grid{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  min-height:420px;
+}
+
+.featured-copy{
+  padding:48px;
+  display:flex;
+  flex-direction:column;
+  justify-content:end;
+}
+
+.featured-label{
+  color:var(--gold2);
+  font-size:12px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+}
+
+.featured h2{
+  font-size:clamp(34px,5vw,62px);
+  line-height:.98;
+  letter-spacing:-.055em;
+  margin:12px 0;
+}
+
+.featured p{
+  max-width:580px;
+  color:#4A4C53;
+}
+
+.featured-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:12px 0 20px;
+}
+
+.tag{
+  background:rgba(35,36,40,0.056);
+  border:1px solid rgba(35,36,40,0.080);
+  padding:7px 10px;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.featured-art{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.poster{
+  width:min(330px,70%);
+  aspect-ratio:4/5;
+  border-radius:18px;
+  background:
+    linear-gradient(
+      145deg,
+      #FEF6B4,
+      #FFFFFF 65%
+    );
+  border:1px solid rgba(35,36,40,0.104);
+  box-shadow:0 35px 80px rgba(35,36,40,0.175);
+  transform:rotate(4deg);
+  display:flex;
+  align-items:end;
+  padding:24px;
+  position:relative;
+  overflow:hidden;
+}
+
+.poster:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(
+      140deg,
+      transparent 20%,
+      rgba(252,226,5,0.3),
+      transparent 60%
+    );
+}
+
+.poster-word{
+  position:relative;
+  font-size:42px;
+  font-weight:950;
+  line-height:.88;
+  letter-spacing:-.06em;
+}
+
+.poster-small{
+  position:relative;
+  font-size:11px;
+  color:#7A5200;
+  margin-bottom:8px;
+}
+  /* =========================
+   TABS
+========================= */
+
+.tabs{
+  display:flex;
+  gap:8px;
+  overflow:auto;
+  padding-bottom:5px;
+  margin-bottom:25px;
+}
+
+.tab{
+  white-space:nowrap;
+  border:1px solid var(--line);
+  background:transparent;
+  color:#5A5C63;
+  padding:10px 14px;
+  border-radius:999px;
+  font-weight:800;
+  font-size:12px;
+}
+
+.tab.active{
+  background:#FCE205;
+  color:#232428;
+  border-color:#FCE205;
+}
+
+/* =========================
+   PRODUCT GRID
+========================= */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:17px;
+  overflow:hidden;
+  transition:.22s ease;
+  cursor:pointer;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  border-color:#BDBDBD;
+  box-shadow:0 20px 50px rgba(35,36,40,0.098);
+}
+
+.card-visual{
+  height:185px;
+  padding:18px;
+  position:relative;
+  display:flex;
+  align-items:end;
+  background:
+    linear-gradient(
+      135deg,
+      #FEF6B4,
+      #FFFFFF
+    );
+}
+
+.card:nth-child(2) .card-visual{
+  background:
+    linear-gradient(
+      135deg,
+      #EEE6FE,
+      #FFFFFF
+    );
+}
+
+.card:nth-child(3) .card-visual{
+  background:
+    linear-gradient(
+      135deg,
+      #FFEBD1,
+      #FFFFFF
+    );
+}
+
+.card:nth-child(4) .card-visual{
+  background:
+    linear-gradient(
+      135deg,
+      #EAEAEA,
+      #FFFFFF
+    );
+}
+
+.card:nth-child(5) .card-visual{
+  background:
+    linear-gradient(
+      135deg,
+      #EEE6FE,
+      #FFFFFF
+    );
+}
+
+.card:nth-child(6) .card-visual{
+  background:
+    linear-gradient(
+      135deg,
+      #EAEAEA,
+      #FFFFFF
+    );
+}
+
+.rank{
+  position:absolute;
+  top:14px;
+  left:14px;
+  min-height:24px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--red);
+  font-size:10px;
+  font-weight:950;
+  padding:5px 8px;
+  border-radius:6px;
+  line-height:1;
+  white-space:nowrap;
+}
+
+/* =========================
+   IMAGE SYSTEM — GITHUB ASSETS
+========================= */
+.brand-logo{
+  height:34px;
+  width:auto;
+  max-width:190px;
+  object-fit:contain;
+  display:block;
+}
+.brand-logo-fallback{
+  display:none;
+  font-weight:950;
+  letter-spacing:-.04em;
+}
+.card-visual{
+  position:relative;
+  min-height:210px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(145deg,#FFFFFF,#EAEAEA);
+}
+.card-image{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  opacity:.92;
+  transition:transform .35s ease, opacity .35s ease;
+}
+.card:hover .card-image{
+  transform:scale(1.045);
+  opacity:1;
+}
+.card-visual:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,0.05) 15%,rgba(255,255,255,0.7) 100%);
+  pointer-events:none;
+}
+.card-visual .rank,
+.card-visual .card-icon{
+  z-index:2;
+}
+.card-visual.has-image .card-icon{
+  display:none;
+}
+.card-image-placeholder{
+  position:relative;
+  z-index:1;
+  font-size:48px;
+  opacity:.9;
+}
+.slide-image{
+  position:absolute;
+  top:0;
+  right:0;
+  bottom:0;
+  left:auto;
+  width:46%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  opacity:1;
+  filter:saturate(.92);
+  z-index:0;
+  transition:transform .35s ease, opacity .35s ease;
+}
+.hero-slide:hover .slide-image{
+  transform:scale(1.035);
+}
+.hero-slide:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,
+      #FFFFFF 0%,
+      #FFFFFF 40%,
+      rgba(255,255,255,0.96) 49%,
+      rgba(255,255,255,0.55) 61%,
+      rgba(255,255,255,0.08) 82%,
+      transparent 100%);
+  pointer-events:none;
+  z-index:1;
+}
+.hero-slide > *{
+  position:relative;
+  z-index:2;
+}
+
+.featured-image{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  border-radius:inherit;
+}
+.poster.has-image{
+  padding:0;
+}
+.poster.has-image .poster-overlay{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:flex-end;
+  padding:24px;
+  background:linear-gradient(180deg,transparent 35%,rgba(255,255,255,0.8));
+  z-index:2;
+}
+.modal-media{
+  width:100%;
+  height:220px;
+  overflow:hidden;
+  background:#EAEAEA;
+  border-bottom:1px solid rgba(35,36,40,0.064);
+}
+.modal-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.footer-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.footer-brand img{
+  height:28px;
+  width:auto;
+  max-width:150px;
+  object-fit:contain;
+}
+
+.card-icon{
+  width:78px;
+  height:78px;
+  display:grid;
+  place-items:center;
+  font-size:44px;
+  line-height:1;
+  opacity:.9;
+  text-align:center;
+  flex:0 0 78px;
+}
+
+.card-body{
+  padding:18px;
+}
+
+.card-name{
+  font-size:17px;
+  font-weight:900;
+  letter-spacing:-.02em;
+}
+
+.card-hook{
+  color:var(--gold2);
+  font-size:13px;
+  font-weight:800;
+  margin-top:5px;
+}
+
+.card-desc{
+  color:#5A5C63;
+  font-size:12px;
+  margin:11px 0 15px;
+  min-height:38px;
+}
+
+.card-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  min-height:28px;
+}
+
+.card-price{
+  font-weight:900;
+  font-size:12px;
+  line-height:1.35;
+  max-width:68%;
+}
+
+.more{
+  color:var(--gold2);
+  font-size:12px;
+  font-weight:900;
+}
+
+/* =========================
+   PLAYLIST
+========================= */
+
+.playlist{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.play{
+  min-height:145px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  border-radius:16px;
+  padding:20px;
+  transition:.2s;
+}
+
+.play:hover{
+  border-color:#BDBDBD;
+  transform:translateY(-3px);
+}
+
+.play-icon{
+  font-size:23px;
+}
+
+.play h3{
+  margin:10px 0 5px;
+  font-size:16px;
+}
+
+.play p{
+  margin:0;
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* =========================
+   FILTER
+========================= */
+
+.filter-box{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:22px;
+  margin-bottom:22px;
+}
+
+.filter-title{
+  font-weight:900;
+  font-size:20px;
+}
+
+.filter-sub{
+  color:var(--muted);
+  font-size:12px;
+  margin:4px 0 16px;
+}
+
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.filter{
+  border:1px solid var(--line);
+  background:#FFFFFF;
+  color:#5A5C63;
+  border-radius:9px;
+  padding:9px 12px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.filter.active{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#232428;
+}
+
+.search{
+  margin-top:14px;
+  width:100%;
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  color:#232428;
+  border-radius:10px;
+  padding:12px 14px;
+  outline:none;
+}
+
+.search:focus{
+  border-color:#BDBDBD;
+}
+
+/* =========================
+   BOTTOM CTA
+========================= */
+
+.bottom-cta{
+  border:1px solid #D9D9D9;
+  border-radius:22px;
+  padding:45px;
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(252,226,5,0.16),
+      transparent 28%
+    ),
+    #FFFFFF;
+  text-align:center;
+}
+
+.bottom-cta h2{
+  font-size:clamp(30px,5vw,54px);
+  letter-spacing:-.05em;
+  line-height:1;
+  margin:0;
+}
+
+.bottom-cta p{
+  max-width:620px;
+  margin:15px auto 22px;
+  color:#4A4C53;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+  padding:35px 0 50px;
+  border-top:1px solid var(--line);
+  color:#6B6D74;
+  font-size:11px;
+}
+
+.footer-row{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,0.78);
+  backdrop-filter:blur(9px);
+  z-index:100;
+  display:none;
+  padding:20px;
+  overflow:auto;
+}
+
+.overlay.show{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.modal{
+  width:min(780px,100%);
+  background:#FFFFFF;
+  border:1px solid #D0D0D0;
+  border-radius:20px;
+  box-shadow:0 40px 100px rgba(35,36,40,0.227);
+  overflow:hidden;
+}
+
+.modal-top{
+  padding:28px;
+  border-bottom:1px solid var(--line);
+  position:relative;
+}
+
+.close{
+  position:absolute;
+  right:18px;
+  top:18px;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:#FFFFFF;
+  color:#232428;
+  font-size:20px;
+}
+
+.modal-kicker{
+  color:var(--gold2);
+  font-size:11px;
+  font-weight:900;
+  text-transform:uppercase;
+}
+
+.modal h2{
+  font-size:36px;
+  letter-spacing:-.05em;
+  line-height:1;
+  margin:8px 40px 5px 0;
+}
+
+.modal-hook{
+  color:#B36B00;
+  font-weight:800;
+}
+
+.modal-body{
+  padding:25px 28px;
+}
+
+.info{
+  padding:17px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.info:last-child{
+  border-bottom:0;
+}
+
+.info-label{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:#6B6D74;
+  font-weight:900;
+}
+
+.info p{
+  margin:7px 0 0;
+  color:#4A4C53;
+  font-size:14px;
+}
+
+.modal-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+  /* =========================
+   RESPONSIVE
+========================= */
+/* =========================
+   HERO HORIZONTAL SLIDER
+========================= */
+
+.hero-title-row{
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:50px;
+  align-items:end;
+  margin-bottom:34px;
+}
+
+.hero-copy{
+  max-width:650px;
+  margin:0 0 8px;
+}
+
+
+/* SLIDER WRAPPER */
+
+.hero-slider-wrap{
+  position:relative;
+  margin-top:15px;
+}
+
+
+/* HORIZONTAL SLIDER */
+
+.hero-slider{
+  display:flex;
+  gap:16px;
+
+  overflow-x:auto;
+  overflow-y:hidden;
+
+  scroll-behavior:smooth;
+  scroll-snap-type:x mandatory;
+
+  padding:10px 4px 28px;
+
+  scrollbar-width:none;
+}
+
+.hero-slider::-webkit-scrollbar{
+  display:none;
+}
+
+
+/* CARD */
+
+.hero-slide{
+  position:relative;
+
+  flex:0 0
+    clamp(
+      280px,
+      36vw,
+      430px
+    );
+
+  min-height:370px;
+
+  border:1px solid var(--line);
+  border-radius:22px;
+
+  overflow:hidden;
+
+  cursor:pointer;
+
+  scroll-snap-align:start;
+
+  background:
+    linear-gradient(
+      145deg,
+      #EAEAEA,
+      #FFFFFF
+    );
+
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+.hero-slide:hover{
+  transform:translateY(-6px);
+
+  border-color:#BDBDBD;
+
+  box-shadow:
+    0 25px 55px
+    rgba(35,36,40,0.140);
+}
+
+
+/* FIRST / TOP CARD */
+
+.hero-slide.rank-1{
+
+  background:
+
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(252,226,5,0.35),
+      transparent 35%
+    ),
+
+    linear-gradient(
+      145deg,
+      #FEF6B4,
+      #FFFFFF
+    );
+
+  border-color:
+    rgba(252,226,5,0.45);
+}
+
+
+/* BIG NUMBER */
+
+.slide-number{
+
+  position:absolute;
+
+  top:16px;
+  left:17px;
+
+  font-size:11px;
+
+  font-weight:950;
+
+  color:#5A5C63;
+
+  z-index:2;
+}
+
+
+/* BADGE */
+
+.slide-badge{
+
+  position:absolute;
+
+  top:15px;
+  right:15px;
+
+  padding:7px 9px;
+
+  border-radius:7px;
+
+  background:
+    rgba(255,144,0,0.95);
+
+  color:#232428;
+
+  font-size:9px;
+
+  font-weight:950;
+
+  letter-spacing:.03em;
+
+  z-index:2;
+}
+
+
+/* ICON */
+
+.slide-icon{
+
+  position:absolute;
+
+  right:23px;
+  top:68px;
+  width:92px;
+  height:92px;
+  display:grid;
+  place-items:center;
+
+  font-size:68px;
+  line-height:1;
+  text-align:center;
+
+  opacity:.75;
+
+  filter:
+    drop-shadow(
+      0 12px 22px
+      rgba(35,36,40,0.140)
+    );
+}
+
+
+/* CONTENT */
+
+.slide-content{
+
+  position:absolute;
+
+  left:24px;
+  right:auto;
+  bottom:24px;
+  width:58%;
+  max-width:330px;
+
+  z-index:3;
+}
+
+
+/* FADE */
+
+.hero-slide:after{
+
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(255,255,255,0.85) 0%,
+      rgba(255,255,255,0.35) 48%,
+      transparent 75%
+    );
+
+  pointer-events:none;
+}
+
+
+.slide-content > *{
+  position:relative;
+  z-index:2;
+}
+
+
+/* SMALL LABEL */
+
+.slide-label{
+
+  font-size:10px;
+
+  font-weight:900;
+
+  color:
+    var(--gold2);
+
+  letter-spacing:.08em;
+
+  margin-bottom:8px;
+}
+
+
+/* TITLE */
+
+.slide-content h2{
+
+  margin:0;
+
+  max-width:100%;
+
+  font-size:
+    clamp(
+      23px,
+      2.7vw,
+      34px
+    );
+
+  line-height:.96;
+
+  letter-spacing:-.045em;
+}
+
+
+/* DESCRIPTION */
+
+.slide-content p{
+
+  margin:11px 0 16px;
+
+  max-width:100%;
+
+  font-size:12px;
+  line-height:1.5;
+
+  color:#4A4C53;
+}
+
+
+/* LINK */
+
+.slide-link{
+
+  display:inline-flex;
+
+  align-items:center;
+
+  gap:6px;
+
+  font-size:12px;
+
+  color:var(--gold2);
+
+  font-weight:900;
+}
+
+
+/* LEFT / RIGHT BUTTON */
+
+.slider-arrow{
+
+  position:absolute;
+
+  top:50%;
+
+  transform:
+    translateY(-50%);
+
+  z-index:10;
+
+  width:44px;
+  height:44px;
+
+  border-radius:50%;
+
+  border:1px solid
+    rgba(35,36,40,0.128);
+
+  background:
+    rgba(255,255,255,.92);
+
+  color:#232428;
+
+  font-size:30px;
+
+  line-height:1;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  backdrop-filter:blur(8px);
+
+  transition:.2s;
+}
+
+.slider-arrow:hover{
+
+  background:
+    var(--gold);
+
+  color:#232428;
+
+  border-color:
+    var(--gold);
+}
+
+
+.slider-prev{
+  left:-17px;
+}
+
+
+.slider-next{
+  right:-17px;
+}
+
+
+/* PROGRESS */
+
+.slider-progress{
+
+  display:flex;
+
+  gap:5px;
+
+  margin-top:0;
+
+  padding-left:4px;
+}
+
+.slider-dot{
+
+  width:22px;
+  height:3px;
+
+  border-radius:10px;
+
+  background:
+    #CFCFCF;
+
+  transition:.25s;
+}
+
+.slider-dot.active{
+
+  width:42px;
+
+  background:
+    var(--gold);
+}
+@media(max-width:900px){
+
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .playlist{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .featured-grid{
+    grid-template-columns:1fr;
+  }
+
+  .featured-art{
+    display:none;
+  }
+}
+
+@media(max-width:620px){
+.hero-title-row{
+  grid-template-columns:1fr;
+  gap:18px;
+}
+
+.hero-copy{
+  font-size:15px;
+}
+
+.hero-slide{
+  flex-basis:82vw;
+  min-height:340px;
+}
+
+.slider-arrow{
+  display:none;
+}
+
+.hero-slider{
+  padding-left:0;
+  padding-right:18px;
+}
+  .container{
+    width:min(100% - 24px,var(--max));
+  }
+
+  .nav{
+    height:62px;
+  }
+
+  .nav-sub{
+    display:none;
+  }
+
+  .nav-right .nav-btn:first-child{
+    display:none;
+  }
+
+  .hero{
+    padding:52px 0 30px;
+  }
+
+  h1{
+    font-size:55px;
+  }
+
+  .hero-copy{
+    font-size:15px;
+  }
+
+  .section{
+    padding:25px 0 42px;
+  }
+
+  .grid,
+  .playlist{
+    grid-template-columns:1fr;
+  }
+
+  .featured-copy{
+    padding:28px;
+  }
+
+  .bottom-cta{
+    padding:32px 20px;
+  }
+
+  .footer-row{
+    flex-direction:column;
+  }
+}
+
+
+/* ATHENA FLIX — HIGHLIGHT: ẢNH TRÊN / TEXT DƯỚI */
+.hero-slide{
+  display:flex !important;
+  flex-direction:column !important;
+  min-height:430px !important;
+}
+.hero-slide .slide-image{
+  position:relative !important;
+  inset:auto !important;
+  width:100% !important;
+  height:220px !important;
+  flex:0 0 220px !important;
+  object-fit:cover !important;
+  object-position:center !important;
+  order:1 !important;
+  opacity:1 !important;
+  transform:none !important;
+}
+.hero-slide:hover .slide-image{ transform:scale(1.025) !important; }
+.hero-slide .slide-content{
+  position:relative !important;
+  left:auto !important;
+  right:auto !important;
+  bottom:auto !important;
+  width:auto !important;
+  max-width:none !important;
+  padding:18px 20px 22px !important;
+  flex:1 !important;
+  order:2 !important;
+  z-index:3 !important;
+}
+.hero-slide .slide-content h2{ margin:6px 0 8px !important; line-height:1.08 !important; }
+.hero-slide .slide-content p{ margin:0 0 16px !important; line-height:1.45 !important; }
+.hero-slide:after{ display:none !important; }
+.hero-slide.has-slide-image .slide-icon{ display:none !important; }
+.hero-slide:not(.has-slide-image) .slide-icon{
+  position:absolute !important;
+  top:72px !important;
+  right:22px !important;
+  width:82px !important;
+  height:82px !important;
+  display:grid !important;
+  place-items:center !important;
+  font-size:58px !important;
+}
+@media (max-width:700px){
+  .hero-slide{ min-height:400px !important; }
+  .hero-slide .slide-image{ height:200px !important; flex-basis:200px !important; }
+}
+
+/* =========================
+   FIXES & UPGRADES (v2)
+========================= */
+
+/* Modal: không bị cắt phần đầu khi nội dung dài */
+.overlay{ overscroll-behavior:contain; }
+.overlay.show{ align-items:flex-start; }
+.modal{ margin:auto; }
+.info-key p{ font-size:16px; color:#232428; }
+.more-info{ border-top:1px solid var(--line); margin-top:6px; }
+.more-info summary{
+  cursor:pointer; padding:16px 0; list-style:none;
+  font-size:12px; font-weight:900; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--gold2);
+}
+.more-info summary::-webkit-details-marker{ display:none; }
+.more-info summary:before{ content:"＋  "; }
+.more-info[open] summary:before{ content:"－  "; }
+
+/* Slider hero: slide không có ảnh không còn bị chồng chữ */
+.hero-slide.has-slide-image .slide-number{ color:#232428; text-shadow:none; z-index:3; }
+.hero-slide .slide-badge{ z-index:4 !important; }
+.hero-slide:not(.has-slide-image){ min-height:320px !important; }
+.hero-slide:not(.has-slide-image) .slide-content{
+  padding-top:58px !important; padding-bottom:20px !important;
+}
+.hero-slide:not(.has-slide-image) .slide-icon{
+  top:auto !important; bottom:18px !important; right:18px !important;
+  width:60px !important; height:60px !important; font-size:42px !important;
+}
+
+/* Kết quả lọc */
+.result-count{ font-size:13px; color:var(--muted); margin:-6px 0 14px; }
+.empty{
+  grid-column:1/-1; text-align:center; padding:48px 20px;
+  border:1px dashed var(--line); border-radius:18px; color:var(--muted);
+}
+.empty strong{ display:block; color:var(--text); font-size:18px; margin-bottom:6px; }
+
+/* Toast */
+.toast{
+  position:fixed; left:50%; bottom:28px; transform:translate(-50%,20px);
+  background:#FFFFFF; color:#232428; padding:12px 18px; border-radius:12px;
+  font-weight:800; font-size:13px; text-align:center;
+  max-width:calc(100% - 32px); opacity:0; pointer-events:none;
+  transition:.25s; z-index:200;
+}
+.toast.show{ opacity:1; transform:translate(-50%,0); }
+
+/* =========================
+   CHẾ ĐỘ HIỂN THỊ: LƯỚI / DANH SÁCH / DÀN TRẢI
+========================= */
+.toolbar{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:-6px 0 14px; }
+.toolbar .result-count{ margin:0; }
+.view-switch{ display:inline-flex; gap:4px; padding:4px; background:var(--panel); border:1px solid var(--line); border-radius:12px; }
+.view-btn{ border:0; background:transparent; color:#5A5C63; border-radius:8px; padding:8px 12px; font-size:12px; font-weight:800; white-space:nowrap; }
+.view-btn:hover{ color:#232428; }
+.view-btn.active{ background:var(--gold); color:#232428; }
+
+.grid.view-list{ display:flex; flex-direction:column; gap:10px; }
+.grid.view-full{ grid-template-columns:1fr; gap:20px; }
+
+/* Danh sách: mỗi dòng 1 sản phẩm, bấm để xổ chi tiết */
+.row{ border:1px solid var(--line); border-radius:14px; background:var(--panel); overflow:hidden; transition:border-color .2s; }
+.row.open{ border-color:#FF9000; }
+.row-head{ width:100%; display:flex; align-items:center; gap:14px; padding:14px 18px; background:transparent; border:0; color:inherit; text-align:left; }
+.row-head:hover{ background:rgba(35,36,40,0.020); }
+.row-icon{ font-size:26px; flex:0 0 36px; text-align:center; }
+.row-main{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.row-name{ font-weight:900; font-size:16px; }
+.row-hook{ color:var(--muted); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.row-chev{ color:var(--gold2); font-size:20px; transition:transform .2s; }
+.row.open .row-chev{ transform:rotate(180deg); }
+.row-detail{ display:none; padding:4px 18px 20px; border-top:1px solid var(--line); }
+.row.open .row-detail{ display:block; }
+
+/* Khối thông tin dùng chung cho Danh sách và Dàn trải */
+.d-desc{ color:#4A4C53; font-size:14px; margin:14px 0 2px; }
+.d-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:0 28px; }
+.d-item{ padding:14px 0; border-bottom:1px solid var(--line); }
+.d-item p{ margin:7px 0 0; color:#4A4C53; font-size:14px; }
+.d-key{ grid-column:1/-1; }
+.d-key p{ font-size:16px; color:#232428; }
+.row-detail .modal-actions, .full-body .modal-actions{ margin-top:16px; }
+
+/* Dàn trải: mỗi sản phẩm một khối lớn, hiện hết thông tin */
+.full-card{ display:grid; grid-template-columns:300px 1fr; border:1px solid var(--line); border-radius:20px; overflow:hidden; background:var(--panel); }
+.full-media{ position:relative; min-height:240px; background:linear-gradient(135deg,#FEF6B4,#FFFFFF); display:grid; place-items:center; }
+.full-media img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.full-icon{ font-size:64px; }
+.full-body{ padding:24px 28px; min-width:0; }
+.full-kicker{ color:var(--gold2); font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:.08em; }
+.full-body h3{ font-size:26px; letter-spacing:-.03em; line-height:1.1; margin:6px 0; }
+.full-hook{ color:var(--gold2); font-weight:700; margin:0 0 4px; }
+.full-price{ font-weight:900; font-size:14px; }
+@media(max-width:900px){
+  .full-card{ grid-template-columns:1fr; }
+  .full-media{ min-height:170px; }
+}
+@media(max-width:700px){
+  .d-grid{ grid-template-columns:1fr; }
+  .full-body{ padding:20px; }
+  .view-switch{ width:100%; }
+  .view-btn{ flex:1; padding:9px 6px; }
+}
+
+/* =========================
+   TEAM ACCOUNT
+========================= */
+@media(max-width:620px){ .nav-right .nav-btn:not(.primary){ display:none; } }
+
+.acc-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+.acc-chip{ border:1px solid var(--line); background:#FFFFFF; color:#5A5C63; border-radius:999px; padding:8px 13px; font-size:12px; font-weight:800; }
+.acc-chip:hover{ color:#232428; }
+.acc-chip.active{ background:var(--gold); border-color:var(--gold); color:#232428; }
+
+.acc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.acc-card{ position:relative; display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--line); border-radius:18px; overflow:hidden; transition:border-color .2s, transform .2s; }
+.acc-card:hover{ border-color:#FF9000; transform:translateY(-2px); }
+.acc-photo{ position:relative; aspect-ratio:4/3; display:grid; place-items:center; background:linear-gradient(135deg,#FEF6B4,#FFFFFF); }
+.acc-card:nth-child(3n+2) .acc-photo{ background:linear-gradient(135deg,#EEE6FE,#FFFFFF); }
+.acc-card:nth-child(3n) .acc-photo{ background:linear-gradient(135deg,#FFEBD1,#FFFFFF); }
+.acc-icon{ font-size:56px; opacity:.85; }
+.acc-photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 25%; }
+.acc-sample{ position:absolute; top:12px; right:12px; z-index:2; background:rgba(255,255,255,0.65); border:1px dashed var(--gold); color:var(--gold2); font-size:10px; font-weight:900; letter-spacing:.05em; text-transform:uppercase; padding:5px 8px; border-radius:6px; }
+.acc-body{ display:flex; flex-direction:column; gap:10px; padding:18px 20px 20px; flex:1; }
+.acc-team{ color:var(--gold2); font-size:11px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
+.acc-name{ margin:0; font-size:20px; letter-spacing:-.02em; line-height:1.15; }
+.acc-name span{ display:block; margin-top:3px; color:var(--muted); font-size:13px; font-weight:600; letter-spacing:0; }
+.acc-tags{ display:flex; flex-wrap:wrap; gap:6px; }
+.acc-tag{ background:rgba(35,36,40,0.048); border:1px solid rgba(35,36,40,0.080); padding:5px 9px; border-radius:7px; font-size:11px; font-weight:800; }
+.acc-exp{ margin:0; color:#4A4C53; font-size:13px; line-height:1.5; }
+.acc-exp b{ color:#5A5C63; font-size:11px; letter-spacing:.06em; text-transform:uppercase; display:block; margin-bottom:2px; }
+.acc-exp.is-sample{ color:#6B6D74; font-style:italic; }
+.acc-contact{ display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:6px; }
+.acc-btn{ display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--panel2); color:var(--text); border-radius:10px; padding:9px 12px; font-size:12px; font-weight:800; }
+.acc-btn:hover{ border-color:#BDBDBD; }
+.acc-btn.primary{ background:var(--gold); border-color:var(--gold); color:#232428; }
+.acc-nocontact{ color:#6B6D74; font-size:12px; font-style:italic; }
+@media(max-width:900px){ .acc-grid{ grid-template-columns:repeat(2,1fr); } }
+@media(max-width:620px){ .acc-grid{ grid-template-columns:1fr; } .acc-photo{ aspect-ratio:16/9; } }
+
+/* =========================================================
+   BLOCKS — tiêu đề rõ ràng + focus theo từng mục
+========================================================= */
+.block{
+  position:relative;
+  padding:34px 0;
+  scroll-margin-top:84px;
+}
+.block-inner{
+  position:relative;
+  padding:34px 34px 38px;
+  border:1px solid var(--line);
+  border-radius:28px;
+  background:linear-gradient(180deg,rgba(35,36,40,0.022),rgba(35,36,40,0.006));
+  transition:border-color .45s, box-shadow .45s, background .45s;
+}
+/* thanh vàng bên trái, chỉ sáng lên khi block được focus */
+.block-inner:before{
+  content:"";
+  position:absolute; left:-1px; top:34px; bottom:34px; width:4px;
+  border-radius:4px;
+  background:var(--gold);
+  opacity:0; transform:scaleY(.3);
+  transition:opacity .45s, transform .45s;
+}
+
+/* Tiêu đề block */
+.block-head{
+  display:flex; align-items:flex-start; gap:22px;
+  padding-bottom:24px; margin-bottom:26px;
+  border-bottom:1px solid var(--line);
+}
+.block-num{
+  flex:0 0 auto;
+  font-size:clamp(46px,6vw,76px);
+  font-weight:950; line-height:.85; letter-spacing:-.06em;
+  color:transparent;
+  -webkit-text-stroke:1.5px #BDBDBD;
+  transition:color .45s, -webkit-text-stroke-color .45s;
+}
+.block-head-text{ min-width:0; }
+.block-eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:12px; font-weight:900; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--gold2); margin-bottom:8px;
+}
+.block-eyebrow:before{
+  content:""; width:22px; height:2px; background:var(--gold); border-radius:2px;
+}
+.block .section-title{
+  font-size:clamp(26px,4vw,44px);
+  line-height:1.04; letter-spacing:-.045em; font-weight:950;
+}
+.block .section-desc{ font-size:15px; margin-top:8px; max-width:720px; }
+.block-bar{
+  display:block; height:3px; width:48px; margin-top:16px; border-radius:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  transition:width .6s cubic-bezier(.2,.8,.2,1);
+}
+
+/* ---- Trạng thái focus (chỉ bật khi JS chạy) ---- */
+.js-focus .block-body{
+  transition:opacity .45s, filter .45s;
+}
+.js-focus .block:not(.in-focus) .block-body{
+  opacity:.38; filter:saturate(.55);
+}
+.js-focus .block:not(.in-focus) .block-body:hover,
+.js-focus .block:not(.in-focus) .block-body:focus-within{
+  opacity:.8; filter:none;
+}
+.js-focus .block:not(.in-focus) .block-head{ opacity:.7; transition:opacity .45s; }
+
+.block.in-focus .block-inner{
+  border-color:#FF9000;
+  background:linear-gradient(180deg,rgba(252,226,5,0.07),rgba(252,226,5,0.012) 45%);
+  box-shadow:0 0 0 1px rgba(252,226,5,0.18), 0 30px 80px -30px rgba(252,226,5,0.28);
+}
+.block.in-focus .block-inner:before{ opacity:1; transform:scaleY(1); }
+.block.in-focus .block-num{ color:var(--gold); -webkit-text-stroke-color:var(--gold); }
+.block.in-focus .block-bar{ width:120px; }
+.block.in-focus .block-head{ opacity:1; border-bottom-color:#FF9000; }
+
+/* Nav: mục đang xem */
+.nav-btn.is-current{
+  background:rgba(252,226,5,0.14);
+  border-color:var(--gold);
+  color:var(--gold2);
+}
+
+@media(max-width:700px){
+  .block{ padding:18px 0; }
+  .block-inner{ padding:22px 16px 26px; border-radius:20px; }
+  .block-head{ gap:14px; }
+  .nav-right .nav-btn:not(.primary){ display:none; }
+}
+@media (prefers-reduced-motion:reduce){
+  .block-inner,.block-inner:before,.block-num,.block-bar,.js-focus .block-body{ transition:none; }
+}
+
+/* =========================================================
+   GỌN CHỮ — chỉ hiện tiêu đề, bấm mới xem chi tiết
+========================================================= */
+.tip-text{ display:none !important; }
+.tip-text.open{ display:block !important; animation:tipIn .25s ease; }
+@keyframes tipIn{ from{opacity:0; transform:translateY(-4px);} to{opacity:1; transform:none;} }
+
+.tip-btn{
+  display:inline-flex; align-items:center; gap:6px;
+  margin-top:10px;
+  padding:6px 12px; border-radius:999px;
+  border:1px solid var(--line); background:rgba(35,36,40,0.032);
+  color:var(--gold2); font:inherit; font-size:12px; font-weight:800;
+  cursor:pointer; transition:border-color .2s, background .2s;
+}
+.tip-btn:hover{ border-color:var(--gold); background:rgba(252,226,5,0.1); }
+.tip-btn i{ font-style:normal; display:inline-block; transition:transform .25s; }
+.tip-btn[aria-expanded="true"] i{ transform:rotate(180deg); }
+.filter-title + .tip-btn{ margin:6px 0 14px; }
+.hero .tip-btn{ margin-top:22px; }
+
+/* Slider trending: chỉ tên sản phẩm */
+.hero-slide .slide-content p{ display:none; }
+
+/* Lưới sản phẩm: ảnh + tên, bấm card để mở chi tiết */
+.grid.view-grid .card-hook,
+.grid.view-grid .card-desc,
+.grid.view-grid .card-price{ display:none; }
+.grid.view-grid .card-body{ padding:14px 16px 16px; }
+.grid.view-grid .card-foot{ min-height:0; margin-top:10px; justify-content:flex-end; }
+
+/* Card account: thu gọn */
+.acc-grid{ align-items:start; }
+.acc-more{ display:none; }
+.acc-card.open .acc-more{ display:block; animation:tipIn .25s ease; }
+.acc-toggle{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  width:100%; margin-top:12px; padding:10px 14px;
+  border:1px solid var(--line); border-radius:12px; background:rgba(35,36,40,0.024);
+  color:var(--gold2); font:inherit; font-size:13px; font-weight:800; cursor:pointer;
+  transition:border-color .2s, background .2s;
+}
+.acc-toggle:hover{ border-color:var(--gold); background:rgba(252,226,5,0.08); }
+.acc-toggle i{ font-style:normal; transition:transform .25s; }
+.acc-card.open .acc-toggle i{ transform:rotate(180deg); }
+.acc-card.open .acc-more{ margin-top:12px; }
+
+section[id]{ scroll-margin-top:84px; }
+
+/* STICKY CTA — luôn hiện khi scroll */
+.sticky-cta{
+  position:fixed; left:0; right:0; bottom:0; z-index:90;
+  border-radius:0; border-width:1px 0 0 0;
+  padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));
+  text-align:left;
+  background:radial-gradient(circle at 85% 20%,rgba(252,226,5,0.16),transparent 35%),rgba(255,255,255,0.94);
+  backdrop-filter:blur(10px);
+  box-shadow:0 -10px 30px rgba(35,36,40,0.158);
+}
+.sticky-cta-inner{
+  max-width:var(--max); margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+}
+.sticky-cta .sticky-cta-copy{min-width:0}
+.sticky-cta h2{font-size:clamp(18px,2.4vw,26px); letter-spacing:-.03em; line-height:1.1}
+.sticky-cta p{margin:5px 0 0; max-width:none; font-size:13px; line-height:1.4}
+.sticky-cta .cta{flex:none; white-space:nowrap}
+body{padding-bottom:110px}
+.toast{bottom:120px}
+@media(max-width:700px){
+  .sticky-cta{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+  .sticky-cta p{display:none}
+  .sticky-cta-inner{gap:12px}
+  .sticky-cta h2{font-size:15px}
+  body{padding-bottom:84px}
+  .toast{bottom:96px}
+}
+
+/* FOOTER CONTACT */
+.footer-contact{min-width:260px}
+.footer-contact h3{margin:0 0 10px; font-size:13px; color:var(--text); letter-spacing:.02em; text-transform:uppercase}
+.footer-contact ul{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.footer-contact li{font-size:13px; color:#4A4C53}
+.footer-contact li span{display:inline-block; min-width:92px; color:#6B6D74}
+.footer-contact a{color:var(--gold); text-decoration:none; font-weight:700}
+.footer-contact a:hover{text-decoration:underline}
+@media(max-width:700px){.footer-contact{min-width:0}}
+</style>
+<style id="athena-brand">
+/* ===== Athena brand colors: Cyber Yellow, Signal Orange, Light Slate, Charcoal Matrix, Virtual Purple ===== */
+:root{--o:#FF9000;--p:#9E74FB}
+::selection{background:var(--p);color:#fff}
+.logo span{color:var(--o)}
+.dot{box-shadow:0 0 12px rgba(255,144,0,.6)}
+.rank,.slide-badge{background:#FF9000!important;color:#232428!important}
+.slider-arrow{color:#232428!important;border-color:rgba(35,36,40,.18)!important;box-shadow:0 6px 18px rgba(35,36,40,.12)}
+.slider-arrow:hover{background:var(--gold)!important;color:#232428!important}
+.slider-dot.active{background:#FF9000!important}
+.block.in-focus .block-num{color:#FF9000;-webkit-text-stroke-color:#FF9000}
+.block-bar{background:linear-gradient(90deg,#FF9000,#FCE205)}
+.cta.alt{color:#232428!important}
+.search,.close{color:#232428!important}
+.view-btn:hover,.acc-chip:hover{color:#232428!important}
+.footer-contact a{color:#232428;text-decoration:underline;text-decoration-color:#FF9000;text-underline-offset:3px}
+.toast{background:#FFFFFF!important;color:#232428!important;border:1px solid #D9D9D9;box-shadow:0 10px 30px rgba(35,36,40,.18)}
+.hero-slide .slide-content,.hero-slide .slide-content *{text-shadow:none!important}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.card:hover,.hero-slide:hover,.acc-card:hover,.play:hover{box-shadow:0 18px 40px rgba(35,36,40,.14)}
+.block-inner{background:linear-gradient(180deg,#EAEAEA,rgba(234,234,234,.35))!important}.block.in-focus .block-inner{background:linear-gradient(180deg,rgba(252,226,5,.18),rgba(234,234,234,.4) 45%)!important}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="header">
+
+  <div class="container nav">
+
+    <div>
+
+      <a class="brand-lockup" href="#" aria-label="Athena FLIX">
+        <img
+          class="brand-logo"
+          src="athena-cm-logo.png.png"
+          alt="Athena Content Marketing"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"
+        >
+        <span class="brand-logo-fallback">ATHENA <span>FLIX</span></span>
+      </a>
+
+      <span class="nav-sub">
+        Kho sản phẩm đáng bán cho Sales & Account
+      </span>
+
+    </div>
+
+    <div class="nav-right">
+
+      <button class="nav-btn" data-nav="trending" onclick="scrollToId('trending')">Top trending</button>
+
+      <button class="nav-btn" data-nav="products" onclick="scrollToId('products')">Danh mục sản phẩm</button>
+
+      <button class="nav-btn" data-nav="accounts" onclick="scrollToId('accounts')">Tìm Account</button>
+
+      <button
+        class="nav-btn primary"
+        onclick="scrollToId('support')"
+      >
+        Lên đồ đi pitch
+      </button>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main>
+
+
+<!-- =========================
+     HERO / FEATURED SLIDER
+========================= -->
+
+<section class="hero">
+
+  <div class="container">
+
+    <div class="kicker">
+      <span class="dot"></span>
+      Bảng xếp hạng tháng 10/2026
+    </div>
+
+    <div class="hero-title-row">
+
+      <div>
+        <h1>
+          ATHENA CM<br>
+          SALE<br>
+          HANDBOOK
+        </h1>
+      </div>
+
+      <p class="hero-copy">
+
+        Những sản phẩm Athena đang muốn team Sale & Account
+        <strong>“bỏ giỏ” ngay lúc này.</strong>
+
+        Tổng hợp đầy đủ thông tin gói bán, USP và kịch bản tư vấn các sản phẩm Athena trọng điểm. 
+
+        <strong>Giúp bạn nắm bắt thông tin trong 30 giây, tự tin tư vấn và chốt Sales gọn gàng.</strong>
+
+      </p>
+
+    </div>
+  </div>
+
+</section>
+
+
+<!-- =========================
+     BLOCK 01 — TOP TRENDING
+========================= -->
+
+<section class="section block" id="trending" data-block="trending">
+  <div class="container"><div class="block-inner">
+    <div class="block-head">
+      <div class="block-num" aria-hidden="true">01</div>
+      <div class="block-head-text">
+        <div class="block-eyebrow">đang đẩy bán</div>
+        <h2 class="section-title">TOP TRENDING</h2>
+        <p class="section-desc">Những món HOT nhất muốn Sales/Accounts nhìn thấy và bán ngay lúc này.</p>
+        <span class="block-bar"></span>
+      </div>
+      
+    </div>
+    <div class="block-body">
+    <!-- =========================
+         HORIZONTAL FEATURE SLIDER
+    ========================= -->
+
+    <div class="hero-slider-wrap">
+
+      <button
+        class="slider-arrow slider-prev"
+        onclick="slideFeatured(-1)"
+        aria-label="Xem sản phẩm trước"
+      >
+        ‹
+      </button>
+
+
+      <div
+        class="hero-slider"
+        id="featuredSlider"
+      ></div>
+
+
+      <button
+        class="slider-arrow slider-next"
+        onclick="slideFeatured(1)"
+        aria-label="Xem sản phẩm tiếp theo"
+      >
+        ›
+      </button>
+
+    </div>
+
+
+    <!-- SLIDER POSITION -->
+
+    <div
+      class="slider-progress"
+      id="sliderProgress"
+    ></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- =========================
+     PRODUCT SECTION
+========================= -->
+
+<section class="section block" id="products" data-block="products">
+
+  <div class="container"><div class="block-inner">
+
+    <div class="block-head">
+      <div class="block-num" aria-hidden="true">02</div>
+      <div class="block-head-text">
+        <div class="block-eyebrow">Danh mục</div>
+        <h2 class="section-title">DANH MỤC SẢN PHẨM MỚI H2/2026</h2>
+        <p class="section-desc">Lọc theo bài toán của khách, tìm nhanh và click để xem chi tiết từng sản phẩm.</p>
+        <span class="block-bar"></span>
+      </div>
+      
+    </div>
+
+
+    <!-- FILTER + SEARCH (đặt ngay trên lưới sản phẩm) -->
+
+    <div class="block-body">
+
+    <div class="filter-box">
+
+
+      <div class="filter-title">
+        ĐANG TÌM KIẾM SẢN PHẨM?
+      </div>
+
+
+      <div class="filter-sub">
+        Chọn đúng bài toán của nhãn hàng để có trang bị đúng.
+      </div>
+
+
+      <!-- FILTER BUTTONS -->
+
+      <div class="filters">
+
+
+        <button
+          class="filter active"
+          data-filter="all"
+        >
+          Tất cả
+        </button>
+
+
+        <button
+          class="filter"
+          data-filter="nhan-dien"
+        >
+          Khách cần nhận diện / tạo tiếng vang
+        </button>
+
+
+        <button
+          class="filter"
+          data-filter="ban-hang"
+        >
+          Khách cần bán hàng / kéo doanh thu
+        </button>
+
+
+        <button
+          class="filter"
+          data-filter="san-pham-moi"
+        >
+          Khách có sản phẩm mới
+        </button>
+
+
+        <button
+          class="filter"
+          data-filter="uy-tin"
+        >
+          Khách cần xây uy tín
+        </button>
+
+      </div>
+
+
+      <!-- SEARCH -->
+
+      <input
+        class="search"
+        id="search"
+        type="text"
+        placeholder="🔎  Gõ tên sản phẩm hoặc nhu cầu của khách..."
+      >
+
+    </div>
+
+<div class="toolbar">
+      <div class="result-count" id="resultCount" aria-live="polite"></div>
+
+      <div class="view-switch" role="group" aria-label="Cách hiển thị sản phẩm">
+        <button class="view-btn" data-view="grid" onclick="setView('grid')" title="Dạng lưới">▦ Lưới</button>
+        <button class="view-btn" data-view="list" onclick="setView('list')" title="Danh sách gọn, bấm để xổ chi tiết">☰ Danh sách</button>
+        <button class="view-btn" data-view="full" onclick="setView('full')" title="Dàn trải toàn bộ thông tin">▤ Dàn trải</button>
+      </div>
+    </div>
+
+    <!-- PRODUCT GRID -->
+
+    <div
+      class="grid"
+      id="productGrid"
+    ></div>
+
+    </div><!-- /block-body -->
+
+  </div></div>
+
+</section>
+
+<!-- =========================
+     TEAM ACCOUNT — SALE CHƯA CÓ ACC CHO JOB
+========================= -->
+
+<section class="section block" id="accounts" data-block="accounts">
+
+  <div class="container"><div class="block-inner">
+
+    <div class="block-head">
+      <div class="block-num" aria-hidden="true">03</div>
+      <div class="block-head-text">
+        <div class="block-eyebrow">Tìm Account</div>
+        <h2 class="section-title">CHƯA CÓ ACC CHO JOB?   TÌM ĐÚNG TEAM</h2>
+        <p class="section-desc">Lựa chọn team Account theo chuyên môn và kinh nghiệm, rồi chủ động liên hệ khi thấy phù hợp với job của bạn.</p>
+        <span class="block-bar"></span>
+      </div>
+      
+    </div>
+
+    <div class="block-body">
+<div class="acc-chips" id="accFilters"></div>
+
+    <div class="acc-grid" id="accGrid"></div>
+</div>
+
+  </div></div>
+
+</section>
+
+<!-- =========================
+     SUPPORT CTA (STICKY)
+========================= -->
+
+<div class="bottom-cta sticky-cta" id="support">
+  <div class="sticky-cta-inner">
+    <div class="sticky-cta-copy">
+      <h2>THẤY SẢN PHẨM NÀY RA CƠ HỘI?</h2>
+      <p>Gửi thông tin khách tại đây. Team Sản phẩm &amp; THÚC ĐẨY BÁN sẽ cùng bạn: từ lên ý tưởng, dựng đề xuất đến hỗ trợ đi pitch.</p>
+    </div>
+    <button class="cta" onclick="contactTDB()">💬 LÊN ĐỒ ĐI PITCH</button>
+  </div>
+</div>
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+  <div class="container footer-row">
+
+    <div>
+      <div class="footer-brand">
+        <img
+          src="athena-cm-logo.png.png"
+          alt="Athena Content Marketing"
+          onerror="this.style.display='none'"
+        >
+        <strong>ATHENA FLIX</strong>
+      </div>
+
+      · Tra cứu nhanh sản phẩm trọng điểm – Lướt, Pick & Chốt đơn tức thì.
+    </div>
+
+
+    <div class="footer-contact" id="contact">
+      <h3>Liên hệ team Thúc đẩy bán</h3>
+      <ul>
+        <li><span>Email</span><a href="mailto:thucdayban@athenacm.vn">thucdayban@athenacm.vn</a></li>
+        <li><span>Phone</span><a href="tel:0942099966">0942 099 966</a></li>
+        <li><span>Lotus chat / Telegram </span><a href="https://t.me/mem464" target="_blank" rel="noopener">Mem464</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+</footer>
+
+
+<!-- =========================
+     PRODUCT MODAL
+========================= -->
+
+<div
+  class="overlay"
+  id="modalOverlay"
+  onclick="closeIfOutside(event)"
+>
+
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+
+    <div class="modal-media">
+      <img id="modalImage" src="" alt="" onerror="tryNextImage(this)">
+    </div>
+
+    <div class="modal-top">
+
+
+      <button
+        class="close"
+        onclick="closeModal()"
+        aria-label="Đóng"
+      >
+        ×
+      </button>
+
+
+      <div
+        class="modal-kicker"
+        id="modalKicker"
+      ></div>
+
+
+      <h2
+        id="modalName"
+      ></h2>
+
+
+      <div
+        class="modal-hook"
+        id="modalHook"
+      ></div>
+
+
+    </div>
+
+
+    <div class="modal-body">
+
+      <div class="info info-key">
+        <div class="info-label">Nói với khách thế nào?</div>
+        <p id="modalPitch"></p>
+      </div>
+
+      <div class="info">
+        <div class="info-label">Gói đề xuất</div>
+        <p id="modalPackage"></p>
+      </div>
+
+      <div class="info">
+        <div class="info-label">Ngân sách tham khảo</div>
+        <p id="modalBudget"></p>
+      </div>
+
+      <details class="more-info" id="modalMore">
+        <summary>Xem thêm: vì sao đáng bán · khách phù hợp · CaseStudy</summary>
+
+        <div class="info">
+          <div class="info-label">Vì sao đáng bán lúc này?</div>
+          <p id="modalWhy"></p>
+        </div>
+
+        <div class="info">
+          <div class="info-label">Khách nào hợp sản phẩm?</div>
+          <p id="modalCustomer"></p>
+        </div>
+
+        <div class="info">
+          <div class="info-label">CaseStudy</div>
+          <p id="modalProof"></p>
+        </div>
+      </details>
+
+      <div class="modal-actions" id="modalActions"></div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+
+const TELEGRAM_URL = "https://t.me/mem464";
+
+/* IMAGE FILES: all images live in the GitHub root, next to index.html. */
+const IMAGE_OVERRIDES = {
+  'Luvi - GEO solution': 'Luvix - GEO solution.jpg.bmp',
+  'IDOL14 - Back To School': 'idol14-back-to-school.jpg.bmp',
+  'ID14 - Tuyến nội dung Premium': 'id14-tuyen-noi-dung-premium.jpg.bmp',
+  'Showlife - Here To Hear và các show mới': 'showlife-here-to-hear-cac-show-moi.jpg.bmp',
+  'Family Journey Series - \"Lần này con đưa bố mẹ đi\"': 'family-journey-series.jpg.bmp',
+  'Khuếch đại truyền thông': 'khuech-dai-truyen-thong.jpg.bmp',
+  'AI in Banking - CafeBiz': ['AI-in-banking-cafebiz.jpg.bmp', 'ai-in-banking-cafebiz.jpg.bmp'],
+  'My Bank - CafeF': 'my-bank-cafef.jpg.bmp',
+  'Social chủ động': 'social-chu-dong.jpg.bmp',
+  'Social Partnership Phụ nữ - Gia đình (AFamily)': 'social-partnership-phu-nu-gia-dinh-afamily.jpg.bmp',
+  'Threads xây kênh - Buzz': 'threads-xay-kenh-buzzz.jpg.bmp',
+  'Livestream AI': 'livestream-ai.jpg.bmp',
+  'VietBaby Fair': ['VietBaby-Fair.jpg', 'vietbaby-fair.jpg'],
+  'Thương hiệu quốc gia': ['Thương-hiệu-quốc-gia.jpg', 'thuong-hieu-quoc-gia.jpg'],
+  '30 năm Chứng khoán Việt Nam': ['30-nam-chung-khoan-viet-nam.jpg'],
+  'ID14 - Tết 2027': ['id14-tet-2027.jpg'],
+  'Kênh14 - Tết Mùi Đủ Vị': ['tet-mui-du-vi.jpg'],
+  'Social Contest Tết 2027': ['Social-contest-tet-2027.bmp', 'Social-Contest-Tết-2027.bmp', 'social-contest-tet-2027.jpg']
+};
+
+/* =========================================================
+   LINK TÀI LIỆU THEO SẢN PHẨM — chỉ cần sửa ở đây
+   profile / quote: "link" hoặc [{label, url}, ...] nếu có nhiều link
+   chatbot: link Chatbot Copilot riêng của sản phẩm ("" = chưa có, nút sẽ xám)
+   casestudy: link file casestudy ("" = chưa có, nút sẽ xám)
+   Thiếu profile / quote -> nút tự mở Telegram Thúc đẩy bán để lấy tài liệu.
+========================================================= */
+const PRODUCT_LINKS = {
+  'Product Campaign': { profile:'https://docs.google.com/presentation/d/1_lLX6tEqKi52UBBqG7c0BdZ7vDO-hm8RW9KP-3yAzPc/edit?slide=id.g385c9a1e8c3_4_3#slide=id.g385c9a1e8c3_4_3', quote:'', chatbot:'https://triact.aiservice.vn/invite/uZV_tcItNxWQKjWB7GkANl6kVytNUA0buEmLPwV_htw', casestudy:'' },
+  'Luvi - GEO solution': { profile:'https://drive.google.com/file/d/1x4P-sBLSK3vmNDYXJGi762KOJ-W8XNcQ/view', quote:'https://docs.google.com/spreadsheets/d/14mDDlx7vHHEvs6SJmKL2w3UU9x9i4uwk/edit?gid=1454496726#gid=1454496726', chatbot:'https://triact.aiservice.vn/invite/d2qf8-AIxnuZ31EV3FdEKt5rT8mv8cnzIl3wpjms45U', casestudy:'' },
+  'Product Marketing - Featured Product': { profile:'https://docs.google.com/spreadsheets/d/16LOukuPGhvih2o0zl3O0F9geaMWDqrcs1rZRr9TgScc/edit?gid=241681465#gid=241681465', quote:'', chatbot:'', casestudy:'' },
+  'Social chủ động': { profile:'https://docs.google.com/presentation/d/1VgA7I4_kdYQ4-9CbKt_h0I8FMvIiEtrVSzvfiPdk404/edit?slide=id.p1#slide=id.p1', quote:'', chatbot:'', casestudy:'' },
+  'Hiếu Nghĩa Vàng Son': { profile:'', quote:'', chatbot:'', casestudy:'' },
+  'VietBaby Fair': { profile:'', quote:'', chatbot:'', casestudy:'' },
+  'Khuếch đại truyền thông': { profile:[
+      { label:'Profile (slide)', url:'https://docs.google.com/presentation/d/1vdgqcQOw07kfOl7-DrFwUgd6eN8ua94b/edit?slide=id.p7#slide=id.p7' },
+      { label:'Trang giới thiệu', url:'https://socialathena.com/Product/Khuyechdaitruyenthong/' }
+    ], quote:'', chatbot:'', casestudy:'' },
+  'IDOL14 - Back To School': { profile:'https://docs.google.com/presentation/d/18Zmy3wJe0s-tmpkWx1Xsn9ZS934GmSRIo8puxAe2S-E/edit?slide=id.g3d8c35a135f_0_144#slide=id.g3d8c35a135f_0_144', quote:'', chatbot:'', casestudy:'' },
+  'ID14 - Tuyến nội dung Premium': { profile:'https://docs.google.com/presentation/d/1gRPZgmWmqhi5VHJ6xnNItIapdnqnS4xL3iVLitf-ONc/edit?slide=id.p#slide=id.p', quote:'', chatbot:'', casestudy:'' },
+  'Showlife - Here To Hear và các show mới': { profile:'https://docs.google.com/presentation/d/1Mm7nAsXN9S9KuPEQag3J1h-gUN6BCoNnWAPScLmsFRg/edit?slide=id.p#slide=id.p', quote:'', chatbot:'', casestudy:'' },
+  'Family Journey Series - "Lần này con đưa bố mẹ đi"': { profile:'https://docs.google.com/presentation/d/1sp6OExWIkVltMd6bsjF67uOrtwgIRynEkV-XC9_md5I/edit?usp=sharing', quote:'', chatbot:'', casestudy:'' },
+  'The Investor mùa 3': { profile:'https://docs.google.com/presentation/d/188yWHZnVn9F0kzJSyNr3h7sflVdG-ecYqGtV1dZs-JI/edit?slide=id.g3f955ce4ae7_3_309#slide=id.g3f955ce4ae7_3_309', quote:'', chatbot:'', casestudy:'' },
+  'My Bank - CafeF': { profile:'https://docs.google.com/presentation/d/1fg3-EVhIrbo5BD3tc5edigisp5jA8t5o/edit?slide=id.p1#slide=id.p1', quote:'', chatbot:'', casestudy:'' },
+  'AI in Banking - CafeBiz': { profile:'https://drive.google.com/file/d/1bW5gBpMX9lUr5LM1rQYE7C1acccmuTTx/view?usp=sharing', quote:'', chatbot:'', casestudy:'' },
+  'Kế nghiệp - CafeBiz': { profile:'', quote:'', chatbot:'', casestudy:'' },
+  'Thương hiệu quốc gia': { profile:'', quote:'', chatbot:'', casestudy:'' },
+  'Threads xây kênh - Buzz': { profile:'https://rebrand.ly/threadscity', quote:'https://docs.google.com/spreadsheets/d/1cVuxQqAlnejMWE-yHPukkOKx6zxOHo-Y/edit?usp=sharing&ouid=104368109802330684054&rtpof=true&sd=true', chatbot:'', casestudy:'' },
+  'Social Partnership Phụ nữ - Gia đình (AFamily)': { profile:'https://canva.link/socialpartnership2026', quote:'', chatbot:'', casestudy:'' },
+  'ID14 - Tết 2027': { profile:'', quote:'', chatbot:'', casestudy:'' },
+  'Kênh14 - Tết Mùi Đủ Vị': { profile:'', quote:'', chatbot:'', casestudy:'' },
+  '30 năm Chứng khoán Việt Nam': { profile:'https://docs.google.com/presentation/d/1RJg2fDN-8NFqL41rdZEFOAScixsom-iFn8DzUXBo-Ew/edit?slide=id.h4b2f337665231b34_0_0#slide=id.h4b2f337665231b34_0_0', quote:'https://docs.google.com/spreadsheets/d/1D-xe1HQI8QPSyJusUtAzn8pQX2k4qvgl3F6MF3lt91c/edit?gid=460804548#gid=460804548', chatbot:'', casestudy:'' },
+  'Social Contest Tết 2027': { profile:'https://docs.google.com/presentation/d/1b8-6l7s0-NrxIPdzS4e80VEg1eV66dRJ/edit?slide=id.g3fb9b9e77fe_0_16#slide=id.g3fb9b9e77fe_0_16', quote:'', chatbot:'', casestudy:'' },
+  'Livestream AI': { profile:'https://docs.google.com/presentation/d/1aPdJdLW5nC_k5wlLm_poBCSs2Df0ENf-/edit?slide=id.p1#slide=id.p1', quote:'https://docs.google.com/spreadsheets/d/19NQT9yofL5o3NyXHE9mPpJxRE_FjzFlwp2eGuWMN28o/edit?usp=sharing', chatbot:'', casestudy:'' }
+};
+
+function docList(p, kind){
+  const v = (PRODUCT_LINKS[p.name] || {})[kind];
+  if(!v) return [];
+  return Array.isArray(v) ? v : [{ label:'Mở tài liệu', url:v }];
+}
+
+const DOC_TOPIC = { profile:'profile', quote:'báo giá' };
+
+function openDoc(i, kind, k){
+  const p = products[i];
+  const list = docList(p, kind);
+  if(list[k || 0]) window.open(list[k || 0].url, '_blank', 'noopener');
+}
+
+function requestDoc(i, kind){
+  contactTDB(products[i], DOC_TOPIC[kind]);
+}
+
+function openExtra(i, kind){
+  const url = (PRODUCT_LINKS[products[i].name] || {})[kind];
+  if(url) window.open(url, '_blank', 'noopener');
+}
+
+function actionsHTML(p, withClose){
+  const i = products.indexOf(p);
+  const L = PRODUCT_LINKS[p.name] || {};
+
+  const docBtn = (kind, label) => {
+    const list = docList(p, kind);
+    if(list.length > 1){
+      return `<details class="link-menu"><summary class="cta alt">${label} ▾</summary>
+        <div class="link-menu-list">${list.map((x, k) =>
+          `<button type="button" onclick="openDoc(${i},'${kind}',${k})">${x.label}</button>`).join('')}</div></details>`;
+    }
+    if(list.length === 1){
+      return `<button class="cta alt" onclick="openDoc(${i},'${kind}',0)">${label}</button>`;
+    }
+    return `<button class="cta alt" title="Chưa có file — bấm để nhắn team Thúc đẩy bán" onclick="requestDoc(${i},'${kind}')">${label}</button>`;
+  };
+
+  const extraBtn = (kind, label, emptyHint) => L[kind]
+    ? `<button class="cta alt" onclick="openExtra(${i},'${kind}')">${label}</button>`
+    : `<button class="cta alt is-empty" disabled title="${emptyHint}">${label}</button>`;
+
+  return `
+    <button class="cta" onclick="contactTDB(products[${i}])">💬 Liên hệ tư vấn</button>
+    ${docBtn('quote', '💰 Báo giá')}
+    ${docBtn('profile', '📄 Profile sản phẩm')}
+    ${extraBtn('chatbot', '🤖 Chatbot Copilot', 'Sản phẩm chưa có chatbot riêng')}
+    ${extraBtn('casestudy', '📚 Casestudy', 'Chưa có file casestudy')}
+    ${withClose ? '<button class="cta alt" onclick="closeModal()">Đóng lại</button>' : ''}`;
+}
+
+
+
+/*
+  ================================
+  DANH SÁCH SẢN PHẨM ATHENA FLIX
+  ================================
+*/
+
+/*
+  IMAGE CONVENTION — KHÔNG CẦN SỬA TỪNG CARD
+  ---------------------------------------------
+  Logo Athena CM: /athena-cm-logo.png.png
+  Ảnh sản phẩm: /<slug-ten-san-pham>.jpg.bmp
+  Ví dụ: Product Campaign
+  -> /product-marketing-tron-goi.jpg.bmp
+
+  Có thể dùng .jpg cho toàn bộ thư viện để dễ quản lý.
+  Nếu chưa có ảnh, card tự quay về icon hiện tại.
+*/
+
+const products = [
+
+  {
+      "name": "ID14 - Tết 2027",
+      "hook": "Own Your Tết. Define Your 2027 — hai tuyến nội dung #MySpace và #Visualizing2027 trên ID.14.",
+      "kicker": "🆕 Sản phẩm mới",
+      "icon": "🧧",
+      "price": "Từ ~79 triệu / gói",
+      "types": [
+          "new",
+          "hot"
+      ],
+      "needs": [
+          "nhan-dien",
+          "uy-tin"
+      ],
+      "desc": "Gói Content Partnership mùa Tết 2027 trên ID.14 (không gian nội dung premium của Kênh14) với 2 tuyến: #MySpace (không gian sống, trang trí Tết, home hosting, My First Home...) và #Visualizing2027 (xu hướng 2027, vision board, new look, money goals, wellness, experience wishlist...). Hiển thị bằng Content Home Box, Flagship, hot tag, Editor’s Picks, Minimag chất lượng cao và lan tỏa trên FB Kênh14, IG ID.14, Threads ID.14.",
+      "why": "Tết vẫn là dịp sum vầy nhưng người trẻ đang chăm chút không gian sống, làm mới bản thân và lên kế hoạch cho năm mới. ID.14 chia mùa Tết thành 3 nhóm nhu cầu: Celebrate My Way, Refresh My Space và Visualize My Year, giúp thương hiệu bước vào đời sống có gu của thế hệ mới thay vì chỉ hiện diện.",
+      "customer": "Nội thất, BĐS, công nghệ, gia dụng/điện máy, homecare, F&B/FMCG, personal care (tuyến #MySpace); Beauty & Fashion, ngân hàng/fintech/bảo hiểm, healthcare/wellness, du lịch, công nghệ (tuyến #Visualizing2027).",
+      "pitch": "“Tết 2027 không chỉ là mùa mua sắm. Với ID.14, thương hiệu bước vào đời sống có gu của thế hệ mới qua hai tuyến #MySpace và #Visualizing2027, bằng nội dung premium gắn đúng dịp Tết.”",
+      "package": "6 mức gói: Premium ~723 triệu (12 bài PR native + 12 Minimag, Content Home Box 120 triệu, social FB/IG/Threads 6 bài mỗi kênh), gói ~449 triệu, ~299 triệu, ~212 triệu, ~157 triệu và ~79 triệu (đều chưa VAT). Gói nhỏ chỉ gồm bài PR/Minimag, tag và flagship.",
+      "budget": "Từ ~79 triệu đến ~723 triệu (chưa VAT), 6 mức gói. Giá trị quyền lợi gấp khoảng 1,6–1,7 lần giá bán. KPI view PR ước tính từ 14.000 (gói nhỏ nhất) đến 84.000 (Premium).",
+      "proof": "chưa có case study."
+  },
+
+  {
+      "name": "Kênh14 - Tết Mùi Đủ Vị",
+      "hook": "Mùa nội dung Tết 2027 của Kênh14: ăn – chơi – đi và xem – mua – luôn, đúng lúc người trẻ sắm Tết.",
+      "kicker": "🆕 Sản phẩm mới",
+      "icon": "🎋",
+      "price": "Từ ~74 triệu / gói",
+      "types": [
+          "new",
+          "hot"
+      ],
+      "needs": [
+          "nhan-dien",
+          "ban-hang"
+      ],
+      "desc": "Mùa nội dung Tết Đinh Mùi 2027 của Kênh14 với 5 chuyên đề: GOAT.14 (ăn chơi du lịch), Tết Mùi Đủ Vị – mỗi vị một chuyện Tết, MÙI này được phết!, Cốc-Cốc-Cook và Tết Full Giáp. Kèm bộ add-on Trending Tag, Content Hub, Flagship, Hyperlink dẫn thẳng đến gian hàng chính hãng.",
+      "why": "Khảo sát Cốc Cốc 2026 cho thấy 61% người 18–29 tuổi dự định tăng ngân sách Tết (cao nhất các nhóm tuổi), và 54% người ở các tỉnh ngoài thành phố lớn dự định chi nhiều hơn (so với 49% ở thành phố lớn). Đây là lúc người trẻ tìm hiểu, so sánh và chốt giỏ Tết, nên thương hiệu cần xuất hiện sớm.",
+      "customer": "FMCG, F&B, du lịch & lưu trú, giải trí & sự kiện, vận tải & di chuyển, làm đẹp & chăm sóc cá nhân, sức khỏe & y tế, chăm sóc nhà cửa, gia dụng, bán lẻ & thương mại điện tử.",
+      "pitch": "“Người trẻ đang lên kế hoạch và chốt giỏ Tết ngay bây giờ. Tết Mùi Đủ Vị đưa sản phẩm của anh/chị vào đúng câu chuyện sắm Tết, từ review, gợi ý đến đường dẫn mua hàng.”",
+      "package": "Gói Premium ~587 triệu (Content Hub & Content Box, 16 hạng mục báo chí, 7 bài PR native, Minimag, add-on), Standard ~263 / ~226 / ~191 triệu và Booking ~168 / ~109 / ~74 triệu (chưa VAT).",
+      "budget": "Từ ~74 triệu đến ~587 triệu (chưa VAT), 7 mức gói. Giá trị quyền lợi gấp khoảng 1,2–1,5 lần giá bán. KPI view PR ước tính từ 5.000 đến 14.000/bài tùy stream.",
+      "proof": "chưa có case study."
+  },
+
+  {
+    "name": "Product Campaign",
+    "hook": "Lấy sản phẩm làm trung tâm, giúp khách hiểu đúng — tin — mua nhanh hơn.",
+    "kicker": "🔥 đang đẩy bán",
+    "icon": "🎯",
+    "price": "Liên hệ báo giá",
+    "types": [
+        "hot",
+        "best"
+    ],
+    "needs": ["ban-hang", "san-pham-moi"],
+    "desc": "Giải pháp Product Marketing toàn diện: định vị, USP, concept, câu chuyện, báo chí, social, community, KOL/KOC, TMĐT và AI theo vòng đời sản phẩm.",
+    "why": "Nhu cầu thị trường tăng: Nhiều nhãn hàng đang cần giải pháp mới để tăng doanh số, ra mắt sản phẩm hoặc giữ sức mua trong bối cảnh cạnh tranh cao. Product Campaign là giải pháp mới, khác biệt so với media truyền thống, giúp Sale có “vũ khí” mới để tiếp cận khách.",
+    "customer": "Các nhãn hàng có sản phẩm thiếu khác biệt/định vị chưa rõ; truyền thông nhiều nhưng chuyển đổi thấp; thiếu content và review tạo niềm tin; ra mắt chậm hoặc khó tiếp cận đúng khách hàng; sản phẩm chững tăng trưởng hoặc tồn kho cao. Đáp ứng đa dạng bài toán của khách: Có đủ 8 bài toán lớn (ra mắt, định vị, tăng phủ, trial, giữ nhiệt…), dễ map với nhu cầu thực tế của từng nhãn. Nhắm tới đối tượng CMO, Brand/Product/Marketing Manager, E-commerce Manager, chủ SME. Ngành: FMCG, Mẹ & bé, Dược-TPCN, mỹ phẩm, gia dụng, công nghệ, F&B, tài chính-bảo hiểm, Y tế, Giáo dục. Được hỗ trợ từ đội chuyên môn: Có khung giải pháp, case study, tài liệu hỗ trợ đầy đủ, Sale không phải tự nghĩ giải pháp từ đầu. Chính sách/hoa hồng cho sale cao hơn so với các sản phẩm hiện hữu.",
+    "pitch": "“Giải pháp này giúp sản phẩm của anh/chị nổi bật đúng điểm mạnh, khách hàng hiểu nhanh và dễ quyết định mua hơn, đặc biệt phù hợp nếu anh/chị đang muốn tăng doanh số hoặc ra mắt sản phẩm mới.”",
+    "package": "Định vị & USP sản phẩm, xây dựng concept/câu chuyện riêng, truyền thông đa kênh: báo chí, social, community, KOL-KOC, TMĐT, AI — linh hoạt theo từng giai đoạn sản phẩm. Ưu tiên nhóm khách hàng mục tiêu và phù hợp cả agency chiến lược (A01).",
+    "budget": "Ngân sách mỗi campaign từ 150 triệu đến vài tỷ, giúp Sale tăng doanh số cá nhân nhanh hơn. Hiện nay chưa update giá bán cố định; báo giá theo scope/gói đề xuất.",
+    "proof": "Bệnh viện Hồng Ngọc - Khoa IVF; Dr. Papie."
+},
+
+  {
+    "name": "Luvi - GEO solution",
+    "hook": "Giúp thương hiệu được AI nhìn thấy — trích dẫn — đề xuất.",
+    "kicker": "🔥 đang đẩy bán",
+    "icon": "🤖",
+    "price": "Liên hệ báo giá",
+    "types": [
+        "hot",
+        "best"
+    ],
+    "needs": ["nhan-dien"],
+    "desc": "Giải pháp GEO trọn vòng lặp: đo lường → phân tích → xây Content Strategy → sản xuất nội dung chuẩn GEO & phân phối → giám sát, tối ưu, trên nền tảng LUVI.",
+    "why": "Bây giờ người dùng hỏi AI để chọn sản phẩm, nhưng đa số brand chưa biết mình được AI nhắc thế nào, có bị nhầm hoặc bị đối thủ lấn không. GEO là lớp đo và tối ưu mới, giúp brand chủ động kiểm soát vị thế trên AI — càng làm sớm càng dễ chiếm chỗ, càng để lâu càng khó lật lại, nhất là khi đối thủ đã đi trước.",
+    "customer": "CMO, Brand/Marketing/PR Manager, Digital Lead, SEO/Content Lead. Phù hợp nhãn có nhiều lượt tìm hiểu, so sánh trước mua và ngành cần độ tin cậy cao: Dược-TPCN/Y tế, Sữa & Dinh dưỡng, FMCG & Đồ uống, Tài chính-Ngân hàng, Ô tô-Xe máy, Điện tử-Công nghệ, Xây dựng-Vật liệu, Giáo dục, BĐS.",
+    "pitch": "“Hiện người dùng hỏi AI để chọn sản phẩm, nên nếu thương hiệu mình không được AI nhắc đúng hoặc bị mô tả sai thì sẽ mất cơ hội vào shortlist — bên em có giải pháp GEO giúp đo lường, tối ưu và bảo vệ vị thế thương hiệu trong câu trả lời của AI.”",
+    "package": "GEO có 5 gói chuẩn để chào khách: 3 gói tăng Visibility trọn gói 3 tháng (Standard 148 triệu, Premium 330 triệu, Enterprise 540 triệu — khác nhau ở lớp nguồn và độ phủ kênh), và 2 gói EST KPI cam kết ước tính Top 5/Top 3 Visibility (giá theo tháng, mua từ 3 tháng, lần lượt là 668 triệu và 1,12 tỷ/tháng). Báo giá này chưa gồm VAT 8% và chưa gồm giá tool đo lường — giá tool phải chốt riêng theo phạm vi với đầu mối GEO. Khi chào, nhớ hỏi rõ dòng sản phẩm, bộ prompt ưu tiên và ngân sách khách để lên phạm vi cho chuẩn.",
+    "budget": "Ngân sách GEO thấp nhất là 148 triệu cho gói Standard 3 tháng, cao nhất là hơn 1,1 tỷ/tháng cho gói EST Top 3 (mua từ 3 tháng). Khi chào nhớ nhấn giá này chưa gồm VAT và chưa gồm phí tool đo lường. Nếu khách ngân sách thấp hơn Standard thì phải thu hẹp phạm vi hoặc scope lại với đầu mối sản phẩm GEO",
+    "proof": "Case: Unilever."
+},
+
+  {
+    "name": "Product Marketing - Featured Product",
+    "hook": "Sản phẩm xuất hiện tự nhiên, đúng ngữ cảnh, ngay trong bài viết đang có traffic.",
+    "kicker": "🔥 đang đẩy bán",
+    "icon": "📌",
+    "price": "Theo báo giá gói",
+    "types": [
+        "hot",
+        "best"
+    ],
+    "needs": ["nhan-dien"],
+    "desc": "Độc quyền sản phẩm trong layout bài viết; target theo ngữ cảnh; chuyển USP thành “Reason to buy”; tích hợp liên kết chuyển đổi đa kênh và nhiều format hiển thị.",
+    "why": "Cần làm nổi bật tính năng/USP, ra mắt sản phẩm mới, xuất hiện đúng chức năng/ngữ cảnh/thời điểm; ngành Y tế, Giáo dục, Bảo hiểm cần thêm lớp tin cậy từ báo chí; nhiều SKU không thể sản xuất bài riêng cho từng sản phẩm.",
+    "customer": "Y tế, Giáo dục, Dược phẩm, Bảo hiểm, Ngân hàng, Spa; FMCG/Mỹ phẩm/bán lẻ nhiều SKU; BĐS/Tài chính/Chứng khoán; Fashion/Gia dụng/Công nghệ có danh mục sản phẩm liên tục.",
+    "pitch": "“Không cần viết một bài riêng cho từng SKU. Đưa sản phẩm vào đúng bài native đang có traffic, biến tính năng thành lý do mua và xuất hiện đúng lúc độc giả đang quan tâm.”",
+    "package": "Native Ads + Feature Box, tích hợp trong bài viết theo ngữ cảnh. Tập trung KHTT trước, sau đó A01 → A02 → Partnership.",
+    "budget": "chuwa update giá bán cụ thể; dùng báo giá gói khi tư vấn. Chính sách: hoa hồng cao cho Sale.",
+    "proof": "Case: Shopee, IVF Hồng Ngọc. Sản phẩm tương tự: Native Ads, Feature Box."
+},
+
+  {
+    "name": "Social chủ động",
+    "hook": "TVC AI + Native Social + phân phối trên hệ Fanpage VCCorp, cam kết KPI rõ ràng.",
+    "kicker": "🔥 đang đẩy bán",
+    "icon": "📱",
+    "price": "50 triệu / combo",
+    "types": [
+        "hot"
+    ],
+    "needs": ["nhan-dien"],
+    "desc": "All-in-one: sản xuất TVC AI + Banner + phân phối + cam kết KPI trong một gói; Native Social, bám trend chủ động, phân phối trên hệ Fanpage/TikTok VCCorp, Brand Safety.",
+    "why": "Nhãn hàng cần tăng độ phủ, bắt trend nhanh, khách hàng ngày càng bỏ qua quảng cáo cố định . Với Social Chủ Động, banner quảng cáo của nhãn hàng được xuất hiện tự nhiên vào các nội dung đang trend, cam kết tối thiểu 1 triệu view, triển khai nhanh vì khách chỉ cần đưa brief, nên dễ chốt ngay cả với ngân sách nhỏ hoặc còn dư cuối năm. Sản phẩm này cũng giải quyết đúng điểm khó của khách là không kịp làm content, vì VCCorp lo toàn bộ từ TVC AI, Banner đến phân phối trên fanpage Kênh14, CafeF, GenK… ",
+    "customer": "Tất cả ngành hàng được phép quảng cáo: FMCG/F&B, Mỹ phẩm, Mẹ & Bé, Thời trang/Làm đẹp, Điện tử/Công nghệ, Gia dụng, Giáo dục, BĐS/Dự án mới, Ô tô/Xe máy, Dịch vụ tiêu dùng.",
+    "pitch": "“Khách chỉ cần đưa brief; Athena lo từ TVC AI, lồng thương hiệu vào nội dung đang có traffic đến phân phối trên hệ Fanpage VCCorp — tối thiểu 1 triệu views.”",
+    "package": "TVC AI + Banner/Logo Native Social + phân phối trên Kenh14, CafeF, CafeBiz, GenK, aFamily, AutoPro... Cam kết tối thiểu 1 triệu Views; triển khai nhanh; Brand Safety.",
+    "budget": "50 triệu/combo; chi phí tối ưu và KPI tối thiểu 1 triệu views.",
+    "proof": "Case Hanoi Centre: đạt KPI 1 tháng chỉ sau 2 ngày và vượt 6,13%. Coca-Cola."
+},
+
+  {
+    "name": "Hiếu Nghĩa Vàng Son",
+    "hook": "Mạng lưới nội dung chính thống quy mô lớn, đang update",
+    "kicker": "🔥 Trọng điểm",
+    "icon": "📰",
+    "price": "Theo đề xuất",
+    "types": [
+        "hot",
+        "best"
+    ],
+    "needs": ["uy-tin"],
+    "desc": "Tên sản phẩm trong nhóm Trọng điểm, nhưng các trường USP, vấn đề KH, chân dung KH, kênh bán, tài liệu và case đang update.",
+    "why": "hiện chưa mô tả bài toán khách hàng mà sản phẩm giải quyết.",
+    "customer": "hiện chưa có chân dung khách hàng cụ thể.",
+    "pitch": "Chưa nên chốt một pitch cụ thể khi chưa có USP/vấn đề KH; cần lấy đúng nội dung sản phẩm trước khi đưa Sales đi chào.",
+    "package": "chưa có mô tả gói/kênh bán/tài liệu.",
+    "budget": "chưa có mục tiêu doanh thu hoặc ngân sách triển khai.",
+    "proof": "chưa có case study."
+},
+
+  {
+    "name": "VietBaby Fair",
+    "hook": "Combo gian hàng 12x12m (gấp 4 lần tiêu chuẩn) + truyền thông đa kênh độc quyền, ROI tới 200%.",
+    "kicker": "🔥 đang đẩy bán",
+    "icon": "👶",
+    "price": "150 – 480 triệu / gói",
+    "types": [
+        "hot"
+    ],
+    "needs": ["nhan-dien"],
+    "desc": "Gói đồng hành cùng Afamily: gian hàng 12x12m, truyền thông đa kênh độc quyền, hoạt động offline kéo traffic, UGC, minigame online và native.",
+    "why": "mở rộng hiện diện và kết nối trực tiếp với khách hàng mẹ & bé trong dịp VietBaby Fair 2026.",
+    "customer": "Nhãn mẹ & bé, chăm sóc sức khỏe và phát triển trẻ em; quy mô trung bình–lớn; có khả năng đầu tư 150–480 triệu; đang dùng website Afamily, Facebook, TikTok, group cộng đồng, workshop/photobooth/minigame.",
+    "pitch": "“VietBaby Fair không chỉ là mua một gian hàng. Gói này biến sự hiện diện tại sự kiện thành một chiến dịch có truyền thông, kéo traffic, tạo UGC và tương tác trước–trong–sau sự kiện.”",
+    "package": "Combo gian hàng 12x12m + truyền thông đa kênh + hoạt động offline/UGC/minigame/native. Kênh bán: KHTT + A01.",
+    "budget": "150–480 triệu đồng/gói; sự kiện VietBaby Fair 2026 diễn ra tháng 10.",
+    "proof": "chưa có case study cụ thể; có VietBaby Salekit."
+},
+
+  {
+    "name": "Khuếch đại truyền thông",
+    "hook": "Điều phối hệ sinh thái đa lớp, đa kênh để tạo hiệu ứng cộng hưởng cho cả chiến dịch.",
+    "kicker": "⏳ Đang đẩy bán",
+    "icon": "🏦",
+    "price": "Theo báo giá gói",
+    "types": [
+        "new",
+        "growth"
+    ],
+    "needs": ["nhan-dien", "san-pham-moi"],
+    "desc": "Điều phối hệ sinh thái khuếch đại nhiều lớp/nhiều kênh; các điểm chạm cùng kể một câu chuyện; kéo dài vòng đời truyền thông; tùy biến theo mục tiêu/sự kiện và có inventory chuyên ngành cạnh tranh.",
+    "why": "Cần thương hiệu xuất hiện đúng thời điểm/đối tượng theo một vòng đời truyền thông thay vì một list booking; phù hợp khi ra mắt sản phẩm, truyền thông thương hiệu hoặc sự kiện trọng điểm cần lan tỏa nhanh, mạnh.",
+    "customer": "Ngân hàng top-tier duy trì vị thế với stakeholder; ngân hàng tái định vị/chuyển đổi mô hình; nhóm tài chính/BĐS có sự kiện trọng điểm mang tính định vị.",
+    "pitch": "“Đừng rải booking thành nhiều mảnh. Hãy để toàn bộ điểm chạm cùng kể một câu chuyện, kéo dài market impact thay vì chỉ lấy media reach trong một ngày.”",
+    "package": "Khai thác & điều phối hệ sinh thái đa lớp/đa kênh; ưu tiên KHTT, có thể thêm A01; inventory chuyên ngành.",
+    "budget": "chưa nêu giá bán cụ thể; dùng báo giá theo gói đề xuất.",
+    "proof": "Report tham khảo: VIOD AF8 Media Performance Report. Sản phẩm booking tương tự có trên thị trường nhưng khác cơ chế vận hành."
+},
+
+  {
+    "name": "IDOL14 - Back To School",
+    "hook": "Đưa dàn IDOL trẻ đổ bộ campus, unlock điểm trường qua bình chọn trực tuyến.",
+    "kicker": "🆕 Sản phẩm mới",
+    "icon": "🎤",
+    "price": "Theo đề xuất",
+    "types": [
+        "new"
+    ],
+    "needs": ["nhan-dien", "uy-tin"],
+    "desc": "Nền tảng All-in-one kết nối Idol & Fandom; 44 nghệ sĩ x 33 fandom. Back To School có Photobooth, Booth Activation, IDOL Meet & Greet, IDOL Performance và unlock điểm trường bằng bình chọn.",
+    "why": "Giúp nhãn hàng chiếm spotlight giới trẻ trong bối cảnh “kinh tế trải nghiệm”, đồng thời kết nối trực tiếp với cộng đồng Fandom/Idol tại campus — điểm chạm quảng cáo truyền thống khó tiếp cận.",
+    "customer": "Gen Z, sinh viên/học sinh yêu thích Idol/Fandom. Nhãn hàng nhắm tới giới trẻ/campus, cần khuấy động, tạo viral và gắn với văn hóa thần tượng.",
+    "pitch": "“Nếu TA của khách là Gen Z, đừng chỉ mua media để Gen Z nhìn thấy. Hãy đưa brand vào campus, nơi Idol/Fandom biến thương hiệu thành một phần của trải nghiệm.”",
+    "package": "Chuỗi Back To School: Photobooth + Booth Activation + IDOL Meet & Greet + IDOL Performance, trong hệ sinh thái idol14.vn, Emagazine, Video Content, PR/Social WeChoice-WeYoung-Kenh14.",
+    "budget": "không nêu ngân sách triển khai cụ thể.",
+    "proof": "WeYoung 2025: 26 Fandom, 31 LED Project, 2 Fan Meeting, 3.3M–6.8M views, 1.8M lượt vote, 562K TikTok views. WeChoice25: 15 LED Project, 53 Fandom Booth/Watching Party/Photobooth, 250K tài khoản đăng bài, 3M interactions, 100+ nghệ sĩ check-in."
+},
+
+  {
+    "name": "ID14 - Tuyến nội dung Premium",
+    "hook": "Không gian editorial premium, biến brand thành một phần tự nhiên của câu chuyện.",
+    "kicker": "🆕 Sản phẩm mới",
+    "icon": "✨",
+    "price": "Theo đề xuất",
+    "types": [
+        "new"
+    ],
+    "needs": ["uy-tin"],
+    "desc": "Không gian nội dung Premium với văn phong báo chí chuẩn, đầu tư hình ảnh/theme/concept như tạp chí cao cấp; 3 trụ cột Insider View, Identity, Iconic và 5 chuyên mục nội dung.",
+    "why": "Chào sản phẩm này ngay lúc này vì đây là cơ hội vàng giúp Sale/Acc tăng giá trị hợp đồng (deal size) và chốt retainer dài hạn bằng giải pháp Branded Content cao cấp — thứ mà khách hàng đang cực kỳ mong muốn để thay thế cho banner/ads đã thoái trào.",
+    "customer": "Bán mass nhưng Phù hợp nhất với các thương hiệu premium/lifestyle (F&B–venue, beauty–fashion, giải trí–media) và ngành hướng sự nghiệp–tài chính (education/coaching/fintech) nhắm tới thế hệ mới 20–35.",
+    "pitch": "“Nếu bên mình muốn hình ảnh thương hiệu đi sâu vào tâm trí độc giả thay vì chỉ dừng lại ở độ nhận diện qua banner thông thường, em đề xuất mình xây dựng một tuyến nội dung riêng (Branded Series). Tuyến này sẽ có concept chuyên biệt, định hướng visual chuẩn editorial và văn phong cao cấp để thu hút người đọc một cách tự nhiên nhất.”",
+    "package": "Powered by content territory riêng + PR Native + Brand Visual + Flagship Added-on + Theme & Concept + Editor’s Picks + Contextual Linking.",
+    "budget": "Hiện nay chưa update giá bán cố định; báo giá theo scope/gói đề xuất.",
+    "proof": "Momo"
+},
+
+  {
+    "name": "Showlife - Here To Hear và các show mới",
+    "hook": "Thương hiệu không chỉ hiện diện mà trở thành một phần câu chuyện.",
+    "kicker": "🆕 Sản phẩm mới",
+    "icon": "🎙️",
+    "price": "Theo đề xuất",
+    "types": [
+        "new"
+    ],
+    "needs": ["nhan-dien", "uy-tin"],
+    "desc": "Hệ sinh thái show của Kênh14 Meta-Network: Here To Hear, Behind The Culture, 35 Questions và các minishow. Định vị thương hiệu từ “hiện diện” thành một phần trải nghiệm.",
+    "why": "Nên đẩy bán ngay lúc này vì đây là thời điểm vàng để thương hiệu chiếm lĩnh niềm tin giữa làn sóng nội dung AI đang bão hòa, đồng thời giữ chỗ độc quyền trong các IP nội dung giới hạn trước khi đối thủ kịp khai phá tệp dữ liệu khổng lồ của hệ sinh thái 2026.",
+    "customer": "Sản phẩm này phù hợp nhất với các thương hiệu thuộc nhóm Lifestyle & Premium (cần thẩm mỹ), Tài chính & Công nghệ (cần niềm tin), và FMCG (cần kết nối cảm xúc).",
+    "pitch": "“K14 SHOW-VERSE 2026 sẽ giúp thương hiệu của anh/chị trở thành một phần của văn hóa giới trẻ bằng những tuyến nội dung chuyên sâu và hệ sinh thái đa nền tảng, thương hiệu không chỉ 'lên top' viral mà còn xây dựng niềm tin tuyệt đối với thế hệ mới thông qua những trải nghiệm nội dung độc bản và chân thật nhất.”",
+    "package": "Đồng hành trên hệ sinh thái show Kênh14 Meta-Network: Talkshow, Behind The Culture, 35 Questions, các minishow; cấu trúc package theo show/chuỗi nội dung.",
+    "budget": "Báo giá theo gói đề xuất theo nhu cầu nhãn hàng.",
+    "proof": "chưa có case study cụ thể."
+},
+
+  {
+    "name": "Family Journey Series - \"Lần này con đưa bố mẹ đi\"",
+    "hook": "Series Family Journey; hiện chỉ cung cấp tài liệu bán hàng, chưa có phần USP chi tiết.",
+    "kicker": "🆕 Sản phẩm mới",
+    "icon": "👨‍👩‍👧",
+    "price": "Theo đề xuất",
+    "types": [
+        "new"
+    ],
+    "needs": ["nhan-dien", "uy-tin"],
+    "desc": "chưa điền USP, bài toán KH, chân dung KH và kênh bán; chỉ có tài liệu PPS của Family Journey Series.",
+    "why": "Chưa đủ dữ liệu trong để xác định chính xác vấn đề khách hàng cần giải quyết.",
+    "customer": "Chưa có chân dung khách hàng.",
+    "pitch": "“Đây là sản phẩm cần đọc PPS gốc trước khi pitch; không nên tự suy diễn insight/USP khi form đăng ký chưa có dữ liệu.”",
+    "package": "Tài liệu PPS Family Journey Series là nguồn hiện có; chưa có package/kênh bán cụ thể.",
+    "budget": "chưa nêu ngân sách hoặc mục tiêu doanh thu.",
+    "proof": "chưa có case study."
+},
+
+  {
+    "name": "The Investor mùa 3",
+    "hook": "Mùa 3 của The Investor; mới ghi nhận tên sản phẩm và tài liệu proposal.",
+    "kicker": "🆕 Sản phẩm mới",
+    "icon": "📈",
+    "price": "Theo đề xuất",
+    "types": [
+        "new"
+    ],
+    "needs": ["nhan-dien", "uy-tin"],
+    "desc": "chưa điền USP, bài toán KH, chân dung KH và kênh bán; hiện có proposal The Investor 3 - CafeF.",
+    "why": "Chương trình đang trong giai đoạn mở bán cao điểm, đón đầu nhu cầu cấp thiết về tài chính thực chiến của khán giả với format video ngắn bắt đúng xu hướng mạng xã hội. Uy tín sẵn có từ 2 mùa trước cùng format mới giúp tối ưu 35% chi phí sản xuất và lồng ghép 30% nội dung thương hiệu, mang lại ROI hấp dẫn (x1,83 – x2,08) dễ dàng thuyết phục nhãn hàng. Hơn nữa, dải gói bán linh hoạt từ 150 triệu đến 1,3 tỷ VNĐ giúp tiếp cận đa dạng ngân sách khách hàng thuộc khối Tài chính, Ngân hàng, Chứng khoán và Fintech để tối đa hóa doanh số.",
+    "customer": "Tập trung chủ yếu vào 3 nhóm ngành hàng mục tiêu gồm Tài chính, Chứng khoán và Trang sức - Đá quý (tích sản).",
+    "pitch": "“The Investors Mùa 3 là giải pháp content partnership cùng talkshow tài chính thực chiến của CafeF, giúp nhãn hàng tối ưu ngân sách sản xuất, lồng ghép tự nhiên thông điệp thương hiệu và tiếp cận trực diện cộng đồng nhà đầu tư cá nhân qua hệ sinh thái nội dung đa nền tảng..”",
+    "package": "Khách hàng có 4 phương án lựa chọn gồm Gói Độc quyền 10 tập, Gói 5 tập, Gói 3 tập và Gói 1 tập (kết hợp đồng hành sản xuất talkshow, lồng ghép 30% nội dung thương hiệu và phủ sóng truyền thông đa kênh trên CafeF).",
+    "budget": "các gói dao động từ 150 triệu VNĐ (1 tập), 450 triệu VNĐ (3 tập), 700 triệu VNĐ (5 tập) đến 1,3 tỷ VNĐ (Độc quyền 10 tập) chưa bao gồm VAT (tương đương 162 triệu đến 1,404 tỷ VNĐ đã gồm 8% VAT).",
+    "proof": "VPBankS vai trò đơn vị đồng tổ chức mùa trước, Dragon Capital, KIDO, Masan, VNDIRECT, REE, Passion Investment đã xuất hiện với tư cách khách mời"
+},
+
+  {
+    "name": "My Bank - CafeF",
+    "hook": "Dự án My Bank 2026 trên CafeF; hiện mới có tên và proposal.",
+    "kicker": "🆕 Sản phẩm mới",
+    "icon": "🏧",
+    "price": "Theo đề xuất",
+    "types": [
+        "new"
+    ],
+    "needs": ["nhan-dien", "uy-tin"],
+    "desc": "chưa điền USP, bài toán KH, chân dung KH và kênh bán; có Concept Proposal My Bank 2026.",
+    "why": "Chưa đủ dữ liệu để xác định bài toán khách hàng.",
+    "customer": "Chưa có chân dung khách hàng trong.",
+    "pitch": "“Cần đọc Concept Proposal My Bank 2026 trước khi pitch; dữ liệu hiện chưa đủ để mô tả USP.”",
+    "package": "Concept Proposal My Bank 2026 - CafeF; package cụ thể chưa được ghi trong.",
+    "budget": "chưa nêu ngân sách hoặc mục tiêu doanh thu.",
+    "proof": "chưa có case study."
+},
+
+  {
+    "name": "AI in Banking - CafeBiz",
+    "hook": "Concept AI Banking trên CafeBiz; hiện mới có proposal.",
+    "kicker": "🆕 Sản phẩm mới",
+    "icon": "🏦",
+    "price": "Theo đề xuất",
+    "types": [
+        "new"
+    ],
+    "needs": ["nhan-dien", "uy-tin"],
+    "desc": "chưa điền USP, bài toán KH, chân dung KH và kênh bán; có AI-Bank-Proposal-CafeBiz.pdf.",
+    "why": "Chưa đủ dữ liệu để xác định bài toán khách hàng.",
+    "customer": "Chưa có chân dung khách hàng",
+    "pitch": "“Cần bám AI-Bank-Proposal-CafeBiz để xây pitch; không tự suy diễn USP khi form chưa có dữ liệu.”",
+    "package": "AI-Bank-Proposal-CafeBiz.pdf; package cụ thể chưa được ghi.",
+    "budget": "chưa nêu ngân sách hoặc mục tiêu doanh thu.",
+    "proof": "chưa có case study."
+},
+
+  {
+    "name": "Kế nghiệp - CafeBiz",
+    "hook": "Sản phẩm Kế nghiệp trên CafeBiz; mới ghi nhận tên sản phẩm.",
+    "kicker": "🆕 Sản phẩm mới",
+    "icon": "🧬",
+    "price": "Theo đề xuất",
+    "types": [
+        "new"
+    ],
+    "needs": ["nhan-dien", "uy-tin"],
+    "desc": "chưa điền USP, bài toán KH, chân dung KH, kênh bán, tài liệu và case study.",
+    "why": "Chưa đủ dữ liệu trong để xác định bài toán khách hàng.",
+    "customer": "Chưa có chân dung khách hàng.",
+    "pitch": "“Cần người phụ trách bổ sung thông tin sản phẩm trước khi đưa Sales đi pitch.”",
+    "package": "chưa có package, kênh bán hoặc tài liệu bán hàng.",
+    "budget": "chưa nêu ngân sách hoặc mục tiêu doanh thu.",
+    "proof": "chưa có case study."
+},
+
+  {
+    "name": "Thương hiệu quốc gia",
+    "hook": "Sản phẩm Thương hiệu quốc gia; hiện mới ghi nhận tên và trạng thái Trọng điểm.",
+    "kicker": "🔥 Trọng điểm",
+    "icon": "🇻🇳",
+    "price": "Theo đề xuất",
+    "types": [
+        "hot",
+        "best"
+    ],
+    "needs": ["nhan-dien", "uy-tin"],
+    "desc": "chưa điền USP, bài toán KH, chân dung KH, kênh bán, tài liệu và case study.",
+    "why": "Chưa đủ dữ liệu để xác định bài toán khách hàng.",
+    "customer": "Chưa có chân dung khách hàng.",
+    "pitch": "“Cần bám concept/chính thức của sản phẩm trước khi xây pitch; không tự bổ sung thông tin.”",
+    "package": "chưa có package/kênh bán/tài liệu bán hàng cụ thể.",
+    "budget": "chưa nêu ngân sách triển khai.",
+    "proof": "chưa có case study."
+},
+
+  {
+    "name": "Threads xây kênh - Buzz",
+    "hook": "Xây kênh Threads: KPI tối ưu, chi phí sản xuất thấp hơn và khai thác tốc độ tăng trưởng/engagement của nền tảng.",
+    "kicker": "🆕 Sản phẩm mới",
+    "icon": "🧵",
+    "price": "Theo đề xuất",
+    "types": [
+        "new"
+    ],
+    "needs": ["nhan-dien"],
+    "desc": "Giải pháp xây và quản trị kênh Threads; thị trường còn ít agency chuyên sâu, trong khi Threads có viral tự nhiên cao nhưng thuật toán khác nền tảng thông thường.",
+    "why": "“Thời điểm vàng” đón đầu nền tảng mới bùng nổ: Threads tăng trưởng người dùng rất nhanh, độ viral tự nhiên cao, người dùng cởi mở tương tác với nội dung thương hiệu (30% tương tác với brand ít nhất 1 lần/tuần). Tiếp cận đúng tệp khách hàng tiềm năng thế hệ mới, đặc biệt nhóm Giới trẻ/GenZ (14–29 tuổi).",
+    "customer": "Phù hợp nhất với các nhãn hàng FMCG, FnB và Tài chính - Ngân hàng (đặc biệt ngân hàng số) có nhu cầu tiếp cận tệp khách hàng GenZ (14–29 tuổi).",
+    "pitch": "“Làm sao để thương hiệu bứt phá viral với chi phí quảng cáo rẻ hơn 30–60% so với các nền tảng khác? Giải pháp Khuếch đại truyền thông trên nền tảng Threads của Admicro chính là câu trả lời: tận dụng trọn vẹn “thời điểm vàng” và thuật toán tương tác sâu của Threads để giúp nhãn hàng chiếm lĩnh thảo luận tự nhiên, lọt top Hot Search xu hướng và xây dựng kênh thương hiệu chuẩn chỉnh – tiếp cận tệp khách hàng trẻ nhanh nhất với chi phí sản xuất nội dung tối ưu hơn 50%.”",
+    "package": "1. Gói Threads Buzz cơ bản: kích hoạt thảo luận tự nhiên quanh sản phẩm/thương hiệu, kết hợp sức lan tỏa từ kênh dẫn đầu Threads Kenh14 (dự kiến 50.000.000 VNĐ). 2. Gói Threads Buzz nâng cao: tạo độ thảo luận quy mô lớn đồng thời định hình và vận hành kênh Threads chuẩn chỉnh cho thương hiệu (dự kiến 100.000.000 VNĐ). 3. Gói Threads Hot Search cơ bản: đưa topic thương hiệu lọt top xu hướng “Trending Now” với lượng tương tác và thảo luận áp đảo (dự kiến 500.000.000 VNĐ).",
+    "budget": "Từ 50.000.000. Liên hệ Athena CM để được tư vấn và customize báo giá theo budget của khách hàng.",
+    "proof": "Case: The Coffee House."
+},
+
+  {
+    "name": "Social Partnership Phụ nữ - Gia đình (AFamily)",
+    "hook": "Một Big Idea kéo dài thành tuyến nội dung trên aFamily, Social và Community.",
+    "kicker": "🆕 Sản phẩm mới",
+    "icon": "👪",
+    "price": "Theo đề xuất",
+    "types": [
+        "new"
+    ],
+    "needs": ["nhan-dien", "uy-tin"],
+    "desc": "Xây tuyến nội dung xuyên suốt từ một Big Idea, biến brand thành một phần tự nhiên trong câu chuyện đời sống phụ nữ & gia đình; đồng bộ aFamily - Social - Community để tối ưu chi phí sản xuất.",
+    "why": "Giải bài toán content rời rạc và chi phí sản xuất cao; một tuyến phát triển nhiều format/kênh, giữ thông điệp nhất quán và đưa brand vào câu chuyện tự nhiên hơn.",
+    "customer": "Brand/Agency xây hình ảnh & câu chuyện dài hạn, đặc biệt FMCG, Healthcare/Pharma, Beauty, Baby & Kids, Consumer Electronics, Finance; cần content có chiều sâu trên Media và lan tỏa Social/Community.",
+    "pitch": "“Thay vì mỗi kênh làm một mảnh content, hãy bắt đầu từ một Big Idea rồi kéo thành cả tuyến: Media kể sâu, Social lan tỏa, Community tạo tương tác.”",
+    "package": "Tuyến nội dung xuyên suốt trên aFamily + Social + Community; tài liệu Social Partnership 2026.",
+    "budget": "Hiện nay chưa update giá bán cố định; báo giá theo scope/gói đề xuất.  Đề xuất min từ 550M",
+    "proof": "Case: IVF Hồng Ngọc."
+},
+
+  {
+    "name": "Social Contest Tết 2027",
+    "hook": "AI Contest chỉ từ 50 triệu — format mới, dễ tạo tham gia và có khả năng khuếch đại nhanh.",
+    "kicker": "🔥 đang đẩy bán",
+    "icon": "🎉",
+    "price": "Từ 50 triệu / gói",
+    "types": ["hot", "new"],
+    "needs": ["nhan-dien"],
+    "desc": "Social Contest triển khai đa dạng định dạng AI như photo, video, voice, AR TikTok, CapCut và AI Generated; kết hợp hệ thống báo chí và content creators của VCCorp.",
+    "why": "Tết là mùa của những khởi đầu mới – thời điểm người dùng không chỉ nhìn lại năm cũ mà còn hình dung về cuộc sống mình mong muốn trong năm tới. Kết hợp insight này với xu hướng sử dụng AI, Social Contest tạo cơ hội để thương hiệu biến mong ước năm mới thành trải nghiệm sáng tạo mang tính cá nhân hóa, từ đó thu hút sự tham gia của khách hàng mục tiêu, tăng tương tác và lan tỏa nhận diện thương hiệu.",
+    "customer": "Phù hợp với các thương hiệu FnB, FMCG và Tài chính – Ngân hàng, hướng đến nhóm khách hàng Gen Z từ 14–29 tuổi.",
+    "pitch": "“Biến người dùng thành người đồng sáng tạo nội dung, cùng thương hiệu tăng tương tác và lan tỏa chiến dịch trên mạng xã hội. Social Contest mùa Tết với những định dạng AI hot-trend cho phép người dùng tạo ra sản phẩm cá nhân hóa như hình ảnh, video hoặc bài hát từ thông tin và mong muốn của mình, kết hợp thông điệp thương hiệu xuyên suốt chiến dịch.”",
+    "package": "Định dạng AI hot-trend (photo, video, voice, AR TikTok, CapCut, AI Generated) để người dùng tạo hình ảnh, video hoặc bài hát cá nhân hóa, kết hợp hệ thống báo chí và content creators VCCorp.",
+    "budget": "Giá sản xuất AI chỉ từ 50.000.000. Liên hệ Athena CM để được tư vấn và customize báo giá theo budget của nhãn hàng.",
+    "proof": "Case: Ofood, Omo, Comfort."
+  },
+
+  {
+    "name": "Livestream AI",
+    "hook": "AI Livestream 24/7 cho sàn TMĐT, Social và Website, tối ưu chi phí vận hành.",
+    "kicker": "🆕 Sản phẩm mới",
+    "icon": "📡",
+    "price": "Theo báo giá gói",
+    "types": [
+        "new",
+        "growth"
+    ],
+    "needs": ["nhan-dien", "ban-hang", "san-pham-moi"],
+    "desc": "Phần mềm AI Livestream có thể customize; phòng live 24/7, phòng live VIP, tự động trả lời comment real-time, có sẵn nhân vật/giọng nói và tối ưu chi phí.",
+    "why": "Giảm chi phí vận hành livestream 5–10 lần so với người thật; tăng khả năng live ngoài giờ/24/7; tối ưu doanh thu kênh TMĐT và tận dụng voucher/chương trình khuyến mãi của sàn.",
+    "customer": "Tất cả nhãn hàng có thể áp dụng nếu có use case phù hợp; đặc biệt FMCG/bán lẻ đang bán tốt trên sàn, có thể live 24/7 hoặc khung giờ đêm; dịch vụ như phần mềm, khách sạn, ứng dụng, nhà xưởng cũng có thể ứng dụng.",
+    "pitch": "“Không phải thay người thật ở mọi khung giờ. AI Livestream giúp khách có thêm một ca bán hàng 24/7 với chi phí vận hành thấp hơn nhiều, đặc biệt ở giờ thấp điểm.”",
+    "package": "Phòng live 24/7; phòng live VIP có TVC/sản phẩm/pin giỏ hàng; tự động trả lời comment; tùy chỉnh nhân vật/giọng nói. Có proposal và báo giá riêng.",
+    "budget": "Chi phí vận hành AI Livestream: khoảng 50k–200k/giờ. Giá gói bán cụ thể: theo báo giá.",
+    "proof": "Dou Collection: 24/7, ~10–15 triệu/ngày trên live; Vibonet: 1–3 triệu/ngày; Doppel Herz: trải nghiệm Livestream AI."
+},
+
+  {
+      "name": "30 năm Chứng khoán Việt Nam",
+      "hook": "Đồng hành cùng CafeF trong hành trình 30 năm TTCK: tuyến chuyên đề, podcast và hội thảo.",
+      "kicker": "🆕 Sản phẩm mới",
+      "icon": "📈",
+      "price": "Từ 250 triệu / gói",
+      "types": [
+          "new"
+      ],
+      "needs": [
+          "nhan-dien",
+          "uy-tin"
+      ],
+      "desc": "Chương trình Athena CM x CafeF “Vững bước vươn xa” gồm 3 giai đoạn: Khơi mở câu chuyện (tuyến chuyên đề 3 chủ đề: Lịch sử – Ký ức, Doanh nghiệp – Nhân vật, Tương lai), Đào sâu & đối thoại (series podcast 5 tập “Hành trình đầu tư”, dự kiến công chiếu 11/2026) và Kết nối & lan tỏa (hội thảo “Khơi thông nguồn vốn – Kiến tạo tương lai”).",
+      "why": "2026 đánh dấu 30 năm hình thành và phát triển của TTCK Việt Nam (1996–2026), đúng thời điểm có nhiều cột mốc lớn: kỳ vọng nâng hạng lên thị trường mới nổi, làn sóng IPO mới, chuyển đổi số ngành tài chính và sự hình thành thế hệ nhà đầu tư mới. Đây là dịp để doanh nghiệp khẳng định vị thế tiên phong cùng câu chuyện của thị trường.",
+      "customer": "Doanh nghiệp ngành Tài chính – Chứng khoán (công ty chứng khoán, quỹ đầu tư, ngân hàng đầu tư) và doanh nghiệp thuộc TOP VN30 (ngân hàng, sản xuất, bán lẻ, BĐS). Đối tượng tiếp cận: nhà đầu tư F0 và nhà đầu tư chuyên nghiệp.",
+      "pitch": "“30 năm chứng khoán là dịp để doanh nghiệp không chỉ xuất hiện mà đứng cùng câu chuyện của thị trường: đồng hành trọn hành trình với CafeF qua tuyến chuyên đề, podcast ‘Hành trình đầu tư’ và hội thảo ‘Khơi thông nguồn vốn – Kiến tạo tương lai’, qua đó khẳng định vị thế tiên phong trong thị trường tài chính Việt Nam.”",
+      "package": "3 gói: Pack hội thảo 500 triệu (content box trang chủ CafeF, flagship tuyến chuyên đề, đại diện doanh nghiệp làm khách mời đồng hành, logo tại hội thảo, bài teasing/emagazine, add-on box thông tin, article banner, hot tag, social/video/TikTok CafeF); Pack Talkshow 350 triệu; Pack tuyến bài 250 triệu. Podcast có hiển thị PPL, logo pop-up, banner footer và tap-in nội dung khéo léo.",
+      "budget": "Pack hội thảo 500 triệu (chưa gồm VAT, chưa gồm quyền lợi truyền hình; ROI ước tính 841%; KPI ~24.000 view PR, 2.000 engagement, 750.000 reach, 800.000 view video); Pack Talkshow 350 triệu; Pack tuyến bài 250 triệu.",
+      "proof": "chưa có case study."
+  }
+
+];
+
+
+  /*
+    ================================
+    PRODUCT CAMPAIGN — SẢN PHẨM đang đẩy bán
+    Đổi danh sách này để đổi sản phẩm highlight trên trang chủ.
+    ================================
+  */
+  const featuredNames = [
+    "Product Campaign",
+    "ID14 - Tết 2027",
+    "Kênh14 - Tết Mùi Đủ Vị",
+    "Luvi - GEO solution",
+    "Thương hiệu quốc gia",
+    "Threads xây kênh - Buzz",
+    "Khuếch đại truyền thông"
+  ];
+
+  const featuredBadges = [
+    "🔥 SẢN PHẨM TRỌNG ĐIỂM",
+    "🧧 MÙA TẾT 2027",
+    "🧧 MÙA TẾT 2027",
+    "🔥 SẢN PHẨM TRỌNG ĐIỂM",
+    "🔥 SẢN PHẨM TRỌNG ĐIỂM",
+    "🔥 SẢN PHẨM TRỌNG ĐIỂM",
+    "🔥 SẢN PHẨM TRỌNG ĐIỂM"
+  ];
+
+  const featuredLabels = [
+    "PRODUCT MARKETING",
+    "CONTENT PARTNERSHIP TẾT",
+    "CONTENT PARTNERSHIP TẾT",
+    "GEO / AI SEARCH",
+    "TRUYỀN THÔNG GIẢI THƯỞNG",
+    "SOCIAL",
+    "GIẢI PHÁP KHUẾCH ĐẠI"
+  ];
+
+  const featuredIcons = ["🎯","🧧","🎋","🤖","🇻🇳","🧵","📣"];
+
+  const featuredProducts = featuredNames
+    .map(name => products.find(p => p.name === name))
+    .filter(Boolean);
+
+  const grid = document.getElementById("productGrid");
+
+
+/* =========================
+   HERO FEATURED SLIDER
+========================= */
+
+const featuredSlider = document.getElementById("featuredSlider");
+const sliderProgress = document.getElementById("sliderProgress");
+
+/* =========================
+   PRODUCT IMAGE PATHS
+   Upload files to / on GitHub.
+   Filename is generated automatically from product name.
+========================= */
+function slugifyProduct(name){
+  return name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g,"d").replace(/Đ/g,"D")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-+|-+$/g,"");
+}
+
+const IMAGE_EXTENSIONS = [".jpg.bmp", ".jpg", ".png", ".webp", ".bmp"];
+
+function productImageCandidates(p){
+  if (p.image) return [p.image];
+  if (IMAGE_OVERRIDES[p.name]) {
+    const override = IMAGE_OVERRIDES[p.name];
+    return Array.isArray(override) ? override : [override];
+  }
+  const base = slugifyProduct(p.name);
+  return IMAGE_EXTENSIONS.map(ext => `${base}${ext}`);
+}
+
+function productImage(p){
+  return productImageCandidates(p)[0];
+}
+
+function tryNextImage(img){
+  const candidates = (img.dataset.candidates || "").split("|").filter(Boolean);
+  const next = candidates.shift();
+  if(next){
+    img.dataset.candidates = candidates.join("|");
+    img.src = next;
+    return;
+  }
+  img.style.display="none";
+  if(img.id==="modalImage") img.parentElement.style.display="none";
+  const visual=img.closest('.card-visual');
+  if(visual) visual.classList.remove('has-image');
+  const hero=img.closest('.hero-slide');
+  if(hero) hero.classList.remove('has-slide-image');
+}
+
+function renderFeaturedSlider(){
+
+  featuredSlider.innerHTML = featuredProducts.map((p, index) => {
+
+    const productIndex = products.indexOf(p);
+
+    return `
+      <article
+        class="hero-slide has-slide-image ${index === 0 ? "rank-1" : ""}"
+        onclick="openProduct(${productIndex})"
+      >
+        <img
+          class="slide-image"
+          src="${productImage(p)}"
+          data-candidates="${productImageCandidates(p).slice(1).join('|')}"
+          alt="${p.name}"
+          onerror="tryNextImage(this)"
+        >
+
+        <div class="slide-number">#${String(index + 1).padStart(2,"0")}</div>
+
+        <div class="slide-badge">
+          ${featuredBadges[index]}
+        </div>
+
+        <div class="slide-icon">
+          ${featuredIcons[index]}
+        </div>
+
+        <div class="slide-content">
+
+          <div class="slide-label">
+            ${featuredLabels[index]}
+          </div>
+
+          <h2>${p.name}</h2>
+
+          <p>
+            ${p.hook}
+          </p>
+
+          <span class="slide-link">
+            Xem sản phẩm →
+          </span>
+
+        </div>
+      </article>
+    `;
+
+  }).join("");
+
+  renderSliderProgress();
+}
+
+function renderSliderProgress(){
+
+  sliderProgress.innerHTML = featuredProducts.map((_, index) => `
+    <span
+      class="slider-dot ${index === 0 ? "active" : ""}"
+      onclick="goToFeatured(${index})"
+    ></span>
+  `).join("");
+
+}
+
+function goToFeatured(index){
+
+  const slide = featuredSlider.children[index];
+
+  if(!slide) return;
+
+  featuredSlider.scrollTo({
+    left: slide.offsetLeft - featuredSlider.offsetLeft,
+    behavior: "smooth"
+  });
+
+}
+
+function slideFeatured(direction){
+
+  const firstSlide = featuredSlider.children[0];
+
+  if(!firstSlide) return;
+
+  const cardWidth = firstSlide.offsetWidth + 16;
+
+  featuredSlider.scrollBy({
+    left: cardWidth * direction,
+    behavior: "smooth"
+  });
+
+}
+
+function updateSliderProgress(){
+
+  const slides = [...featuredSlider.children];
+
+  if(!slides.length) return;
+
+  const scrollLeft = featuredSlider.scrollLeft;
+
+  let activeIndex = 0;
+  let smallestDistance = Infinity;
+
+  slides.forEach((slide, index) => {
+
+    const distance = Math.abs(
+      slide.offsetLeft -
+      featuredSlider.offsetLeft -
+      scrollLeft
+    );
+
+    if(distance < smallestDistance){
+
+      smallestDistance = distance;
+      activeIndex = index;
+
+    }
+
+  });
+
+  [...sliderProgress.children].forEach((dot, index) => {
+
+    dot.classList.toggle(
+      "active",
+      index === activeIndex
+    );
+
+  });
+
+}
+
+featuredSlider.addEventListener(
+  "scroll",
+  updateSliderProgress
+);
+
+window.addEventListener(
+  "resize",
+  updateSliderProgress
+);
+
+renderFeaturedSlider();
+
+/* =========================
+   CHẾ ĐỘ HIỂN THỊ
+========================= */
+
+function loadView(){
+  try{
+    const v = localStorage.getItem("flixView");
+    if(v === "grid" || v === "list" || v === "full") return v;
+  }catch(e){}
+  /* Chưa chọn lần nào: điện thoại mặc định dạng danh sách cho gọn */
+  return window.innerWidth <= 620 ? "list" : "grid";
+}
+
+let viewMode = loadView();
+
+/* Sản phẩm chưa đủ dữ liệu thì không có câu pitch để copy */
+function isIncomplete(p){
+  return /^(chưa|hiện chưa)/i.test((p.why || "").trim());
+}
+
+function detailHTML(p, i, withDesc){
+  return `
+    ${withDesc ? `<p class="d-desc">${p.desc}</p>` : ""}
+    <div class="d-grid">
+      <div class="d-item d-key"><div class="info-label">Nói với khách thế nào?</div><p>${p.pitch}</p></div>
+      <div class="d-item"><div class="info-label">Gói đề xuất</div><p>${p.package}</p></div>
+      <div class="d-item"><div class="info-label">Ngân sách tham khảo</div><p>${p.budget}</p></div>
+      <div class="d-item"><div class="info-label">Vì sao đáng bán lúc này?</div><p>${p.why}</p></div>
+      <div class="d-item"><div class="info-label">Khách nào hợp sản phẩm?</div><p>${p.customer}</p></div>
+      <div class="d-item"><div class="info-label">CaseStudy</div><p>${p.proof}</p></div>
+    </div>
+    <div class="modal-actions">${actionsHTML(p, false)}</div>`;
+}
+
+function listRowHTML(p){
+  const i = products.indexOf(p);
+  return `
+    <article class="row">
+      <button class="row-head" aria-expanded="false" onclick="toggleRow(this)">
+        <span class="row-icon">${p.icon}</span>
+        <span class="row-main">
+          <span class="row-name">${p.name}</span>
+          <span class="row-hook">${p.hook}</span>
+        </span>
+        <span class="row-chev">⌄</span>
+      </button>
+      <div class="row-detail">${detailHTML(p, i, true)}</div>
+    </article>`;
+}
+
+function fullCardHTML(p){
+  const i = products.indexOf(p);
+  return `
+    <article class="full-card">
+      <div class="full-media">
+        <span class="full-icon">${p.icon}</span>
+        <img
+          src="${productImage(p)}"
+          data-candidates="${productImageCandidates(p).slice(1).join('|')}"
+          alt=""
+          loading="lazy"
+          onerror="tryNextImage(this)"
+        >
+      </div>
+      <div class="full-body">
+        <div class="full-kicker">${p.kicker}</div>
+        <h3>${p.name}</h3>
+        <p class="full-hook">${p.hook}</p>
+        <div class="full-price">${p.price}</div>
+        ${detailHTML(p, i, true)}
+      </div>
+    </article>`;
+}
+
+function toggleRow(btn){
+  const row = btn.closest(".row");
+  const open = row.classList.toggle("open");
+  btn.setAttribute("aria-expanded", open);
+}
+
+function setView(v){
+  viewMode = v;
+  try{ localStorage.setItem("flixView", v); }catch(e){}
+  setActive(".view-btn", "view", v);
+  applyFilters();
+}
+
+/* =========================
+   HIỂN THỊ SẢN PHẨM
+========================= */
+
+function render(list = products){
+
+  if(!list.length){
+    grid.innerHTML = `
+      <div class="empty">
+        <strong>Chưa có sản phẩm khớp</strong>
+        Thử bỏ bớt bộ lọc hoặc gõ từ khóa ngắn hơn.
+        <br><br>
+        <button class="cta alt" onclick="resetFilters()">Xóa bộ lọc</button>
+      </div>`;
+    return;
+  }
+
+  grid.className = "grid view-" + viewMode;
+
+  if(viewMode === "list"){
+    grid.innerHTML = list.map(listRowHTML).join("");
+    return;
+  }
+  if(viewMode === "full"){
+    grid.innerHTML = list.map(fullCardHTML).join("");
+    return;
+  }
+
+  grid.innerHTML = list.map((p) => {
+
+    const index = products.indexOf(p);
+
+    return `
+
+      <article
+        class="card"
+        onclick="openProduct(${index})"
+      >
+
+        <div class="card-visual has-image">
+
+          <img
+            class="card-image"
+            src="${productImage(p)}"
+            data-candidates="${productImageCandidates(p).slice(1).join('|')}"
+            alt="${p.name}"
+            loading="lazy"
+            onerror="tryNextImage(this)"
+          >
+
+          <div class="rank">
+            ${p.kicker}
+          </div>
+
+          <div class="card-icon">
+            ${p.icon}
+          </div>
+
+        </div>
+
+
+        <div class="card-body">
+
+          <div class="card-name">
+            ${p.name}
+          </div>
+
+
+          <div class="card-hook">
+            ${p.hook}
+          </div>
+
+
+          <div class="card-desc">
+            ${p.desc}
+          </div>
+
+
+          <div class="card-foot">
+
+            <span class="card-price">
+              ${p.price}
+            </span>
+
+            <span class="more">
+              Xem sản phẩm →
+            </span>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    `;
+
+  }).join("");
+
+}
+
+
+/* Hiển thị lần đầu */
+
+render();
+
+
+
+/* =========================
+   MỞ CHI TIẾT SẢN PHẨM
+========================= */
+
+let currentProduct = null;
+
+function openProduct(index){
+
+  const p = products[index];
+  currentProduct = p;
+
+  document.getElementById("modalMore").open = false;
+
+  document.getElementById("modalActions").innerHTML = actionsHTML(p, true);
+
+
+  const modalImage = document.getElementById("modalImage");
+  modalImage.style.display = "block";
+  modalImage.parentElement.style.display = "";
+  modalImage.src = productImage(p);
+  modalImage.dataset.candidates = productImageCandidates(p).slice(1).join('|');
+  modalImage.alt = p.name;
+
+  document.getElementById("modalKicker").textContent =
+    p.kicker;
+
+
+  document.getElementById("modalName").textContent =
+    p.name;
+
+
+  document.getElementById("modalHook").textContent =
+    p.hook;
+
+
+  document.getElementById("modalWhy").textContent =
+    p.why;
+
+
+  document.getElementById("modalCustomer").textContent =
+    p.customer;
+
+
+  document.getElementById("modalPitch").textContent =
+    p.pitch;
+
+
+  document.getElementById("modalPackage").textContent =
+    p.package;
+
+
+  document.getElementById("modalBudget").textContent =
+    p.budget;
+
+
+  document.getElementById("modalProof").textContent =
+    p.proof;
+
+
+  document
+    .getElementById("modalOverlay")
+    .classList
+    .add("show");
+
+
+  document.body.style.overflow = "hidden";
+  document.getElementById("modalOverlay").scrollTop = 0;
+
+}
+
+
+
+/* =========================
+   ĐÓNG MODAL
+========================= */
+
+function closeModal(){
+
+  document
+    .getElementById("modalOverlay")
+    .classList
+    .remove("show");
+
+
+  document.body.style.overflow = "";
+
+}
+
+
+function closeIfOutside(event){
+
+  if(
+    event.target.id === "modalOverlay"
+  ){
+
+    closeModal();
+
+  }
+
+}
+
+
+
+/* Nhấn ESC để đóng */
+
+document.addEventListener(
+  "keydown",
+  (event) => {
+
+    if(event.key === "Escape"){
+
+      closeModal();
+
+    }
+
+  }
+);
+
+
+
+/* =========================
+   CUỘN ĐẾN KHU VỰC
+========================= */
+
+function scrollToId(id){
+
+  const element =
+    document.getElementById(id);
+
+  if(!element) return;
+
+  element.scrollIntoView({
+    behavior:"smooth"
+  });
+
+}
+
+
+
+/* =========================
+   LIÊN HỆ THÚC ĐẨY BÁN
+========================= */
+
+function buildLeadMessage(p, topic){
+  const head = (p && p.name)
+    ? (topic
+        ? `Chào team THÚC ĐẨY BÁN, mình cần ${topic} của sản phẩm: ${p.name}`
+        : `Chào team THÚC ĐẨY BÁN, mình muốn pitch sản phẩm: ${p.name}`)
+    : "Chào team THÚC ĐẨY BÁN, mình có khách muốn pitch sản phẩm trên Athena FLIX.";
+  return [
+    head,
+    "- Khách hàng / ngành: ",
+    "- Nhu cầu của khách: ",
+    "- Ngân sách dự kiến: ",
+    "- Deadline cần đề xuất: ",
+    "Nhờ team hỗ trợ mình với nhé!"
+  ].join("\n");
+}
+
+async function copyText(text){
+  try{
+    await navigator.clipboard.writeText(text);
+    return true;
+  }catch(e){
+    try{
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e2){
+      return false;
+    }
+  }
+}
+
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+/* Gửi lead: copy sẵn mẫu tin nhắn kèm tên sản phẩm + mở Telegram.
+   Mở cửa sổ ngay trong lúc bấm để trình duyệt không chặn popup. */
+function contactTDB(p, topic){
+  const text = buildLeadMessage(p, topic);
+  const copied = copyText(text);
+  window.open(`${TELEGRAM_URL}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  copied.then(ok => showToast(
+    ok ? "Đã copy mẫu tin nhắn — nếu ô chat chưa tự điền, chỉ cần dán vào"
+       : "Đang mở Telegram — hãy nhắn tên sản phẩm bạn muốn pitch"
+  ));
+}
+
+async function copyPitch(p = currentProduct){
+  if(!p) return;
+  const text = p.pitch.replace(/^[“"]+|[”"]+$/g, "").trim();
+  const ok = await copyText(text);
+  showToast(ok ? "Đã copy câu pitch" : "Không copy được — hãy bôi đen và copy thủ công");
+}
+
+
+
+/* =========================
+   LỌC: TAB + NHU CẦU + TÌM KIẾM (một trạng thái duy nhất)
+========================= */
+
+const state = { tab:"all", need:"all", query:"" };
+
+/* Bỏ dấu để gõ "tet" vẫn ra "Tết" */
+function normalizeText(s){
+  return String(s || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d").replace(/Đ/g, "D")
+    .toLowerCase();
+}
+
+const searchIndex = new Map(
+  products.map(p => [p, normalizeText([
+    p.name, p.hook, p.desc, p.customer, p.why,
+    p.pitch, p.package, p.proof, p.kicker
+  ].join(" "))])
+);
+
+function setActive(selector, attr, value){
+  document.querySelectorAll(selector).forEach(b =>
+    b.classList.toggle("active", b.dataset[attr] === value)
+  );
+}
+
+function updateResultCount(n){
+  const el = document.getElementById("resultCount");
+  const filtering = state.tab !== "all" || state.need !== "all" || state.query.trim();
+  el.textContent = filtering
+    ? `${n} / ${products.length} sản phẩm phù hợp`
+    : `${products.length} sản phẩm`;
+}
+
+function applyFilters(){
+  const tokens = normalizeText(state.query).trim().split(/\s+/).filter(Boolean);
+
+  const list = products.filter(p => {
+    const tabOK  = state.tab === "all" || p.types.includes(state.tab);
+    const needOK = state.need === "all" || p.needs.includes(state.need);
+    const text   = searchIndex.get(p);
+    return tabOK && needOK && tokens.every(t => text.includes(t));
+  });
+
+  render(list);
+  updateResultCount(list.length);
+}
+
+function resetFilters(){
+  state.tab = "all";
+  state.need = "all";
+  state.query = "";
+  document.getElementById("search").value = "";
+  setActive(".tab", "tab", "all");
+  setActive(".filter", "filter", "all");
+  applyFilters();
+}
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    state.tab = button.dataset.tab;
+    setActive(".tab", "tab", state.tab);
+    applyFilters();
+  });
+});
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    state.need = button.dataset.filter;
+    setActive(".filter", "filter", state.need);
+    applyFilters();
+  });
+});
+
+document.getElementById("search").addEventListener("input", e => {
+  state.query = e.target.value;
+  applyFilters();
+});
+
+setActive(".view-btn", "view", viewMode);
+applyFilters();
+
+
+/* =========================
+   TEAM ACCOUNT CHUYÊN MÔN
+   ---------------------------------
+   CẬP NHẬT DANH SÁCH Ở ĐÂY — thêm / bớt / sửa một khối {...} là xong.
+   - team       : tên team (bắt buộc)
+   - lead       : tên người đầu mối;  role: chức danh
+   - icon       : emoji hiện khi chưa có ảnh
+   - photo      : tên file ảnh (để trống thì tự tìm  acc-<ten-nguoi>.jpg / .webp / .png)
+   - expertise  : các nhóm chuyên môn / ngành (tự sinh nút lọc phía trên)
+   - experience : kinh nghiệm;  cases: case/khách hàng tiêu biểu
+   - telegram   : @username hoặc link t.me/...
+   - zalo, phone: số điện thoại;  email
+   - sample:true: đánh dấu "Thông tin mẫu" — XÓA dòng này khi điền thông tin thật
+========================= */
+const accountTeams = [
+  { team:"Team Account Dược – Y tế & Mẹ bé", lead:"Team Product Marketing", role:"Ms. Phan Hằng", icon:"🛒", photo:"acc-team-product-marketing.jpg",
+    expertise:["Sức khỏe","Mẹ & bé","Dược - TPCN","Y tế", "FMCG"],
+    experience:"15 năm kinh nghiệm, Là chuyên gia ngành Healthcare, Dược phẩm, Mẹ & bé, FMCG, F&B.",
+    cases:"BV Hồng Ngọc, TMV - Nha khoa Hồng Ngọc, Morinaga, Dr.Papie, O'Food, Sữa dê Kabrita, Ghế massage Kingsport,...",
+    telegram:"", zalo:"", phone:"0986156910", email:"hangphanthithuy@vccorp.vn"},
+
+  { team:"Team Account FMCG & Đa ngành", lead:"Team Khách Hàng Chiến Lược - Hồ Chí Minh", role:"Mr. Lê Kim Thư", icon:"💊", photo:"Acc-team-KHCL-HCM.jpg",
+    expertise:["BĐS","Tài chính - Ngân hàng","FMCG","F&B" , "Công nghệ"],
+    experience:"18 năm kinh nghiệm, Đội ngũ năng động khai phá và mở rộng thị trường HCM.",
+    cases:"Masan Group, HDBank, BĐS Nam Long, Hoa Sen Group, Masan consumer, Chinsu, Vinamilk, Oppo",
+    telegram:"", zalo:"", phone:"0933054388", email:"thulekim@admicro.vn"},
+
+  { team:"Team Account Tài chính – BĐS", lead:"Team Content Booking", role:"Mr. Lê Kim Thư", icon:"🏦", photo:"",
+    expertise:["Tài chính - Ngân hàng","BĐS","Big Corp"],
+    experience:"Số năm kinh nghiệm, nhóm khách hàng thường làm.",
+    cases:"ACB, Masan Group, Sàn TMĐT Shopee, Sunshine group, VIB, Vingroup, VNPT",
+    telegram:"", zalo:"", phone:"0933054388", email:"thulekim@admicro.vn"},
+
+  { team:"Team Account Social", lead:"Team Social and Community", role:"Ms. Lê Xuân Linh", icon:"🚗", photo:"",
+    expertise:["Y tế", "FMCG", "Gia dụng", "Giáo dục", "GenZ", "Giải trí"],
+    experience:"08 năm kinh nghiệm, nhóm khách hàng thường làm.",
+    cases:"Biovagen Việt Nam, Meibalance, Meiji Food VN, Nutricare, OFood Việt Nam, Queisser Pharma, Trung tâm thương mại Hanoi Centre, Vietjet Air, Nippon Paint,...",
+    telegram:"", zalo:"", phone:"0904835779", email:"linhlexuan@admicro.vn" },
+
+  { team:"Team Account Big Corp - Tài chính – BĐS", lead:"Team Creative Campaign and Content Solution", role:"Ms. Nguyễn Thị Như Anh", icon:"🎓", photo:"acc-team-creative-campaign-&-content-solution.jpg",
+    expertise:["Tài chính - Ngân hàng","BĐS", "FMCG", "Giáo dục","Gen Z","Giải trí", "Mỹ phẩm","Thời trang","Lifestyle"],
+    experience:"15 năm kinh nghiệm, Hợp tác sâu sắc với Khối nội dung.",
+    cases:"SHB, T and T Group, Prudential, TRUNG NGUYÊN LEGEND, Viettel Group .",
+    telegram:"", zalo:"", phone:"0912494707", email:"anhnguyenthinhu@admicro.vn" },
+
+  { team:"Team Account Khách hàng Chiến lược Global", lead:"Team Khách hàng Chiến lược Global", role:"Ms. Nguyễn Thị Như Anh", icon:"🌏", photo:"",
+    expertise:[],
+    experience:"", cases:"",
+    telegram:"", zalo:"", phone:"0912494707", email:"anhnguyenthinhu@admicro.vn" }
+];
+
+function esc(v){
+  return String(v == null ? "" : v).replace(/[&<>"]/g, c => (
+    {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]
+  ));
+}
+
+function accPhotoCandidates(t){
+  if(t.photo) return [t.photo];
+  if(t.sample) return [];
+  const base = "acc-" + slugifyProduct(t.lead || t.team);
+  return [".jpg", ".webp", ".png"].map(ext => base + ext);
+}
+
+function accHandle(h){
+  return String(h || "").trim().replace(/^https?:\/\/t\.me\//, "").replace(/^@/, "");
+}
+
+function accDigits(v){
+  return String(v || "").replace(/[^\d+]/g, "");
+}
+
+function buildAccountMessage(t){
+  return [
+    `Chào ${t.lead}, mình đang có job cần Account hỗ trợ và thấy ${t.team} phù hợp.`,
+    "- Khách hàng / ngành: ",
+    "- Brief tóm tắt: ",
+    "- Ngân sách dự kiến: ",
+    "- Deadline: ",
+    "Bạn xem giúp mình có nhận được job này không nhé!"
+  ].join("\n");
+}
+
+function contactAccount(i){
+  const t = accountTeams[i];
+  const text = buildAccountMessage(t);
+  const copied = copyText(text);
+  window.open(`https://t.me/${accHandle(t.telegram)}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  copied.then(ok => showToast(
+    ok ? "Đã copy mẫu tin nhắn — nếu ô chat chưa tự điền, chỉ cần dán vào"
+       : "Đang mở Telegram — hãy nhắn rõ job bạn cần hỗ trợ"
+  ));
+}
+
+function accCardHTML(t){
+  const i = accountTeams.indexOf(t);
+  const cands = accPhotoCandidates(t);
+
+  const photo = cands.length ? `
+    <img src="${esc(cands[0])}" data-candidates="${esc(cands.slice(1).join("|"))}"
+         alt="${esc(t.team)}" loading="lazy" onerror="tryNextImage(this)">` : "";
+
+  const msg = buildAccountMessage(t);
+  const btns = [];
+  if(t.telegram) btns.push(`<button class="acc-btn primary" onclick="contactAccount(${i})">💬 Telegram</button>`);
+  if(t.zalo)     btns.push(`<a class="acc-btn" href="https://zalo.me/${esc(accDigits(t.zalo))}" target="_blank" rel="noopener">Zalo</a>`);
+  if(t.phone)    btns.push(`<a class="acc-btn" href="tel:${esc(accDigits(t.phone))}">📞 ${esc(t.phone)}</a>`);
+  if(t.email)    btns.push(`<a class="acc-btn" href="mailto:${esc(t.email)}?subject=${encodeURIComponent("Nhờ Account hỗ trợ job - " + t.team)}&amp;body=${encodeURIComponent(msg)}">✉️ Email</a>`);
+
+  const sampleCls = t.sample ? " is-sample" : "";
+
+  return `
+    <article class="acc-card">
+      <div class="acc-photo">
+        <span class="acc-icon">${esc(t.icon || "👤")}</span>
+        ${photo}
+        ${t.sample ? '<span class="acc-sample">Thông tin mẫu</span>' : ""}
+      </div>
+      <div class="acc-body">
+        <div class="acc-team">${esc(t.team)}</div>
+        <h3 class="acc-name">${esc(t.lead)}<span>${esc(t.role)}</span></h3>
+        <button class="acc-toggle" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span>Xem chuyên môn & liên hệ</span><i>⌄</i></button>
+        <div class="acc-more">
+        <div class="acc-tags">${(t.expertise || []).map(x => `<span class="acc-tag">${esc(x)}</span>`).join("")}</div>
+        ${t.experience ? `<p class="acc-exp${sampleCls}"><b>Kinh nghiệm</b>${esc(t.experience)}</p>` : ""}
+        ${t.cases ? `<p class="acc-exp${sampleCls}"><b>Case tiêu biểu</b>${esc(t.cases)}</p>` : ""}
+        <div class="acc-contact">
+          ${btns.length ? btns.join("") : '<span class="acc-nocontact">Đang cập nhật thông tin liên hệ</span>'}
+        </div>
+        </div><!-- /acc-more -->
+      </div>
+    </article>`;
+}
+
+let accTag = "all";
+
+function renderAccounts(){
+  const chipBox = document.getElementById("accFilters");
+  const gridEl  = document.getElementById("accGrid");
+  const tags = [...new Set(accountTeams.flatMap(t => t.expertise || []))];
+
+  chipBox.innerHTML = ["all", ...tags].map(t => `
+    <button class="acc-chip ${t === accTag ? "active" : ""}" data-acc="${esc(t)}">
+      ${t === "all" ? "Tất cả chuyên môn" : esc(t)}
+    </button>`).join("");
+
+  chipBox.querySelectorAll(".acc-chip").forEach(b =>
+    b.addEventListener("click", () => { accTag = b.dataset.acc; renderAccounts(); })
+  );
+
+  const list = accountTeams.filter(t => accTag === "all" || (t.expertise || []).includes(accTag));
+  gridEl.innerHTML = list.map(accCardHTML).join("");
+}
+
+renderAccounts();
+
+
+/* =========================
+   FOCUS THEO TỪNG BLOCK
+   Chỉ 1 block "sáng" tại một thời điểm: block đang nằm ở giữa màn hình.
+========================= */
+(function(){
+  const blocks = [...document.querySelectorAll(".block")];
+  if(!blocks.length || !("IntersectionObserver" in window)) return;
+
+  document.body.classList.add("js-focus");
+  const navBtns = [...document.querySelectorAll("[data-nav]")];
+  let current = null;
+
+  function setFocus(id){
+    if(id === current) return;
+    current = id;
+    blocks.forEach(b => b.classList.toggle("in-focus", b.id === id));
+    navBtns.forEach(b => b.classList.toggle("is-current", b.dataset.nav === id));
+  }
+
+  // dải quan sát = vạch ngang ở khoảng 45% chiều cao màn hình
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) setFocus(e.target.id); });
+  }, { rootMargin:"-45% 0px -54% 0px", threshold:0 });
+
+  blocks.forEach(b => io.observe(b));
+
+  // Lên đầu trang (hero) → bỏ focus; xuống cuối trang → block cuối sáng
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY;
+    if(y < blocks[0].offsetTop - window.innerHeight * 0.6){ setFocus(null); }
+    else if(window.innerHeight + y >= document.documentElement.scrollHeight - 4){
+      setFocus(blocks[blocks.length-1].id);
+    }
+  }, { passive:true });
+})();
+
+/* =========================
+   GỌN CHỮ: nút "Xem chi tiết" cho phần mô tả
+========================= */
+function toggleAcc(btn){
+  const card = btn.closest(".acc-card");
+  const open = card.classList.toggle("open");
+  btn.setAttribute("aria-expanded", open);
+  btn.querySelector("span").textContent = open ? "Thu gọn" : "Xem chuyên môn & liên hệ";
+}
+
+(function(){
+  function makeTip(textEl, afterEl, label){
+    if(!textEl || !afterEl) return;
+    textEl.classList.add("tip-text");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tip-btn";
+    btn.setAttribute("aria-expanded","false");
+    btn.innerHTML = `<span>${label}</span><i>⌄</i>`;
+    btn.addEventListener("click", () => {
+      const open = textEl.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open);
+      btn.querySelector("span").textContent = open ? "Thu gọn" : label;
+    });
+    afterEl.insertAdjacentElement("afterend", btn);
+  }
+
+  // Hero: đoạn giới thiệu dài
+  const heroCopy = document.querySelector(".hero-copy");
+  makeTip(heroCopy, document.querySelector(".hero h1"), "ⓘ Handbook này dùng để làm gì?");
+
+  // Mô tả dưới tiêu đề mỗi block
+  document.querySelectorAll(".block-head-text").forEach(h => {
+    makeTip(h.querySelector(".section-desc"), h.querySelector(".section-title"), "ⓘ Xem mô tả");
+  });
+
+  // Gợi ý dưới "Đang tìm kiếm sản phẩm?"
+  makeTip(document.querySelector(".filter-sub"), document.querySelector(".filter-title"), "ⓘ Gợi ý");
+})();
+</script>
+
+
+
+
+<!-- ATHENA FLIX v3 — SALES UX LAYER -->
+<style id="flix-v3-sales-ux">
+  /* Product card: scan-first, sales-first */
+  .card-body{padding:16px 16px 15px !important}
+  .card-desc{display:none !important}
+  .card-hook{margin-top:7px !important;display:-webkit-box !important;-webkit-line-clamp:2 !important;-webkit-box-orient:vertical !important;overflow:hidden !important}
+  .card-sales-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:13px;font-size:10px;font-weight:900;letter-spacing:.02em}
+  .sales-status,.price-status{display:inline-flex;align-items:center;gap:5px;padding:5px 7px;border-radius:7px;border:1px solid rgba(35,36,40,0.072);background:#FFFFFF;color:#4A4C53;white-space:nowrap}
+  .sales-status.ready{color:#1F7A45;border-color:rgba(31,122,69,0.28);background:rgba(31,122,69,0.07)}
+  .sales-status.support{color:#8A5A00;border-color:rgba(252,226,5,0.24);background:rgba(252,226,5,0.06)}
+  .sales-status.incomplete{color:#5A5C63}
+  .price-status{color:var(--gold2);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .card-foot{margin-top:14px !important}
+/* Modal sales readiness */
+  .modal-readiness{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+  .modal-readiness .sales-status{font-size:10px}
+  .modal-readiness .price-status{font-size:10px}
+  .modal-next{font-size:11px;color:#6B6D74;margin-top:7px}
+
+  /* Cleaner modal action hierarchy */
+  .modal-actions .cta:first-child{min-width:250px}
+
+  @media(max-width:620px){
+    .card-sales-meta{font-size:9px}
+    .modal-actions .cta:first-child{min-width:0;flex:1 1 100%}
+  }
+
+  .modal-actions .cta.is-empty{opacity:.4;cursor:not-allowed}
+  .link-menu{position:relative}
+  .link-menu > summary{list-style:none;cursor:pointer}
+  .link-menu > summary::-webkit-details-marker{display:none}
+  .link-menu-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-width:340px}
+  .link-menu-list button{border:1px solid var(--line);background:var(--panel2);color:#232428;border-radius:999px;padding:7px 12px;font-weight:800;font-size:12px;cursor:pointer}
+  .link-menu-list button:hover{border-color:var(--gold);color:var(--gold)}
+</style>
+
+<script id="flix-v3-sales-ux-js">
+(function(){
+  const NEED_LABELS = {
+    "nhan-dien":"nhận diện / tạo tiếng vang",
+    "ban-hang":"bán hàng / kéo doanh thu",
+    "san-pham-moi":"sản phẩm mới",
+    "uy-tin":"xây uy tín"
+  };
+
+  function fieldMissing(v){
+    const s = normalizeText(v);
+    return !s || /^(chua|hien chua|dang cap nhat|chua update|chua co)/.test(s) || s.includes("chua update gia") || s.includes("chua co gia");
+  }
+
+  function salesReadiness(p){
+    const core = [p.hook,p.customer,p.pitch,p.package,p.budget,p.proof];
+    const missing = core.filter(fieldMissing).length;
+    if(missing === 0) return {key:"ready",label:"🟢 READY TO SELL",next:"Có đủ bộ thông tin cơ bản để mang chào bán."};
+    if(missing <= 2) return {key:"support",label:"🟡 CẦN Thúc đẩy bán HỖ TRỢ",next:"Có thể đẩy bán tới nhãn, nhưng cần kéo Thúc đẩy bán vào để hoàn thiện đề xuất."};
+    return {key:"incomplete",label:"⚪ ĐANG HOÀN THIỆN",next:"Sales nên kiểm tra với Thúc đẩy bán trước khi pitch."};
+  }
+
+  function priceStatus(p){
+    const price = String(p.price || "").trim();
+    const budget = String(p.budget || "").trim();
+    if(/\d/.test(price) && /(triệu|tỷ|k|m|\/)/i.test(price)) return "💰 " + price;
+    if(/\d/.test(budget) && /(triệu|tỷ|k|giờ|combo|gói)/i.test(budget) && !/chưa update|chưa có/i.test(normalizeText(budget))) return "💰 Có mức tham khảo";
+    return "💬 Báo giá theo scope";
+  }
+
+  function salesMetaHTML(p){
+    const r = salesReadiness(p);
+    return `<div class="card-sales-meta"><span class="sales-status ${r.key}">${r.label}</span><span class="price-status">${priceStatus(p)}</span></div>`;
+  }
+
+  /* Search thật sự hiểu cả nhu cầu / loại sản phẩm */
+  const originalSearchIndex = searchIndex;
+  products.forEach(p => {
+    const extra = (p.needs || []).map(n => NEED_LABELS[n] || n).join(" ") + " " + (p.types || []).join(" ");
+    originalSearchIndex.set(p, normalizeText([originalSearchIndex.get(p) || "", extra].join(" ")));
+  });
+
+  /* Product card — scan 3 giây */
+  window.render = function(list = products){
+    if(!list.length){
+      grid.innerHTML = `<div class="empty"><strong>Chưa có sản phẩm khớp</strong>Thử bỏ bớt bộ lọc hoặc gõ từ khóa ngắn hơn.<br><br><button class="cta alt" onclick="resetFilters()">Xóa bộ lọc</button></div>`;
+      return;
+    }
+    grid.className = "grid view-" + viewMode;
+    if(viewMode === "list"){
+      grid.innerHTML = list.map(listRowHTML).join("");
+      return;
+    }
+    if(viewMode === "full"){
+      grid.innerHTML = list.map(fullCardHTML).join("");
+      return;
+    }
+    grid.innerHTML = list.map(p => {
+      const index = products.indexOf(p);
+      const readiness = salesReadiness(p);
+      return `<article class="card" onclick="openProduct(${index})">
+        <div class="card-visual has-image">
+          <img class="card-image" src="${productImage(p)}" data-candidates="${productImageCandidates(p).slice(1).join('|')}" alt="${esc(p.name)}" loading="lazy" onerror="tryNextImage(this)">
+          <div class="rank">${p.kicker}</div>
+          <div class="card-icon">${p.icon}</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">${esc(p.name)}</div>
+          <div class="card-hook">${esc(p.hook)}</div>
+          ${salesMetaHTML(p)}
+          <div class="card-foot"><span class="card-price">${esc(p.price)}</span><span class="more">Xem sản phẩm →</span></div>
+        </div>
+      </article>`;
+    }).join("");
+  };
+
+  /* Filter theo nhu cầu + tìm kiếm */
+  window.applyFilters = function(){
+    const tokens = normalizeText(state.query).trim().split(/\s+/).filter(Boolean);
+    const list = products.filter(p => {
+      const needOK = state.need === "all" || (p.needs || []).includes(state.need);
+      const text = originalSearchIndex.get(p) || "";
+      const searchOK = tokens.every(t => text.includes(t));
+      return needOK && searchOK;
+    });
+    render(list);
+    updateResultCount(list.length);
+  };
+
+  /* Modal: thêm trạng thái bán ngay dưới hook */
+  const modalHook = document.getElementById("modalHook");
+  if(modalHook && !document.getElementById("modalReadiness")){
+    const el=document.createElement("div");
+    el.id="modalReadiness";
+    el.className="modal-readiness";
+    modalHook.insertAdjacentElement("afterend",el);
+  }
+
+  const oldOpenProduct = window.openProduct;
+  window.openProduct = function(index){
+    oldOpenProduct(index);
+    const p=products[index];
+    const el=document.getElementById("modalReadiness");
+    if(el && p){
+      const r=salesReadiness(p);
+      el.innerHTML=`<span class="sales-status ${r.key}">${r.label}</span><span class="price-status">${priceStatus(p)}</span><span class="modal-next">${r.next}</span>`;
+    }
+  };
+
+  /* Re-render bằng schema mới */
+  applyFilters();
+})();
+</script>
+
+</body>
+</html>
