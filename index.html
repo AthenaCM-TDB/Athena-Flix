@@ -2203,7 +2203,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
 
     <div class="footer-contact" id="contact">
-      <h3>Liên hệ team Thúc đẩy bán</h3>
+      <h3>Liên hệ team THÚC ĐẨY BÁN</h3>
       <ul>
         <li><span>Email</span><a href="mailto:thucdayban@athenacm.vn">thucdayban@athenacm.vn</a></li>
         <li><span>Phone</span><a href="tel:0942099966">0942 099 966</a></li>
@@ -2340,7 +2340,7 @@ const IMAGE_OVERRIDES = {
    profile / quote: "link" hoặc [{label, url}, ...] nếu có nhiều link
    chatbot: link Chatbot Copilot riêng của sản phẩm ("" = chưa có, nút sẽ xám)
    casestudy: link file casestudy ("" = chưa có, nút sẽ xám)
-   Thiếu profile / quote -> nút tự mở Telegram Thúc đẩy bán để lấy tài liệu.
+   Thiếu profile / quote -> nút tự mở Telegram THÚC ĐẨY BÁN để lấy tài liệu.
 ========================================================= */
 const PRODUCT_LINKS = {
   'Product Campaign': { profile:'https://docs.google.com/presentation/d/1_lLX6tEqKi52UBBqG7c0BdZ7vDO-hm8RW9KP-3yAzPc/edit?slide=id.g385c9a1e8c3_4_3#slide=id.g385c9a1e8c3_4_3', quote:'', chatbot:'https://triact.aiservice.vn/invite/uZV_tcItNxWQKjWB7GkANl6kVytNUA0buEmLPwV_htw', casestudy:'' },
@@ -2408,7 +2408,7 @@ function actionsHTML(p, withClose){
     if(list.length === 1){
       return `<button class="cta alt" onclick="openDoc(${i},'${kind}',0)">${label}</button>`;
     }
-    return `<button class="cta alt" title="Chưa có file — bấm để nhắn team Thúc đẩy bán" onclick="requestDoc(${i},'${kind}')">${label}</button>`;
+    return `<button class="cta alt" title="Chưa có file — bấm để nhắn team THÚC ĐẨY BÁN" onclick="requestDoc(${i},'${kind}')">${label}</button>`;
   };
 
   const extraBtn = (kind, label, emptyHint) => L[kind]
@@ -3925,8 +3925,8 @@ function toggleAcc(btn){
     const core = [p.hook,p.customer,p.pitch,p.package,p.budget,p.proof];
     const missing = core.filter(fieldMissing).length;
     if(missing === 0) return {key:"ready",label:"🟢 READY TO SELL",next:"Có đủ bộ thông tin cơ bản để mang chào bán."};
-    if(missing <= 2) return {key:"support",label:"🟡 CẦN Thúc đẩy bán HỖ TRỢ",next:"Có thể đẩy bán tới nhãn, nhưng cần kéo Thúc đẩy bán vào để hoàn thiện đề xuất."};
-    return {key:"incomplete",label:"⚪ ĐANG HOÀN THIỆN",next:"Sales nên kiểm tra với Thúc đẩy bán trước khi pitch."};
+    if(missing <= 2) return {key:"support",label:"🟡 CẦN THÚC ĐẨY BÁN HỖ TRỢ",next:"Có thể đẩy bán tới nhãn, nhưng cần kéo THÚC ĐẨY BÁN vào để hoàn thiện đề xuất."};
+    return {key:"incomplete",label:"⚪ ĐANG HOÀN THIỆN",next:"Sales nên kiểm tra với THÚC ĐẨY BÁN trước khi pitch."};
   }
 
   function priceStatus(p){
