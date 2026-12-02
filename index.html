@@ -2203,7 +2203,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
 
     <div class="footer-contact" id="contact">
-      <h3>Liên hệ team THÚC ĐẨY BÁN</h3>
+      <h3>Liên hệ team Thúc đẩy bán</h3>
       <ul>
         <li><span>Email</span><a href="mailto:thucdayban@athenacm.vn">thucdayban@athenacm.vn</a></li>
         <li><span>Phone</span><a href="tel:0942099966">0942 099 966</a></li>
@@ -2338,9 +2338,10 @@ const IMAGE_OVERRIDES = {
 /* =========================================================
    LINK TÀI LIỆU THEO SẢN PHẨM — chỉ cần sửa ở đây
    profile / quote: "link" hoặc [{label, url}, ...] nếu có nhiều link
+   trial: link dùng thử (chỉ dành cho sản phẩm dạng tool; không có thì không hiện nút)
    chatbot: link Chatbot Copilot riêng của sản phẩm ("" = chưa có, nút sẽ xám)
    casestudy: link file casestudy ("" = chưa có, nút sẽ xám)
-   Thiếu profile / quote -> nút tự mở Telegram THÚC ĐẨY BÁN để lấy tài liệu.
+   Thiếu profile / quote -> nút tự mở Telegram Thúc đẩy bán để lấy tài liệu.
 ========================================================= */
 const PRODUCT_LINKS = {
   'Product Campaign': { profile:'https://docs.google.com/presentation/d/1_lLX6tEqKi52UBBqG7c0BdZ7vDO-hm8RW9KP-3yAzPc/edit?slide=id.g385c9a1e8c3_4_3#slide=id.g385c9a1e8c3_4_3', quote:'', chatbot:'https://triact.aiservice.vn/invite/uZV_tcItNxWQKjWB7GkANl6kVytNUA0buEmLPwV_htw', casestudy:'' },
@@ -2364,6 +2365,9 @@ const PRODUCT_LINKS = {
   'Thương hiệu quốc gia': { profile:'', quote:'', chatbot:'', casestudy:'' },
   'Threads xây kênh - Buzz': { profile:'https://rebrand.ly/threadscity', quote:'https://docs.google.com/spreadsheets/d/1cVuxQqAlnejMWE-yHPukkOKx6zxOHo-Y/edit?usp=sharing&ouid=104368109802330684054&rtpof=true&sd=true', chatbot:'', casestudy:'' },
   'Social Partnership Phụ nữ - Gia đình (AFamily)': { profile:'https://canva.link/socialpartnership2026', quote:'', chatbot:'', casestudy:'' },
+  'Event Viral Moment': { profile:'', quote:'', trial:'https://dev.viral.aiservice.vn/', chatbot:'', casestudy:'' },
+  'Tool Seeding AI': { profile:'', quote:'', trial:'https://aura.vcadm.vn/', chatbot:'', casestudy:'' },
+  'KOLLA': { profile:'https://www.canva.com/design/DAHZ6jk5aVI/NSOMqLPo7D4tQ466xMXFRw/edit', quote:'', trial:'http://kolla.vn/', chatbot:'', casestudy:'' },
   'ID14 - Tết 2027': { profile:'', quote:'', chatbot:'', casestudy:'' },
   'Kênh14 - Tết Mùi Đủ Vị': { profile:'', quote:'', chatbot:'', casestudy:'' },
   '30 năm Chứng khoán Việt Nam': { profile:'https://docs.google.com/presentation/d/1RJg2fDN-8NFqL41rdZEFOAScixsom-iFn8DzUXBo-Ew/edit?slide=id.h4b2f337665231b34_0_0#slide=id.h4b2f337665231b34_0_0', quote:'https://docs.google.com/spreadsheets/d/1D-xe1HQI8QPSyJusUtAzn8pQX2k4qvgl3F6MF3lt91c/edit?gid=460804548#gid=460804548', chatbot:'', casestudy:'' },
@@ -2408,7 +2412,7 @@ function actionsHTML(p, withClose){
     if(list.length === 1){
       return `<button class="cta alt" onclick="openDoc(${i},'${kind}',0)">${label}</button>`;
     }
-    return `<button class="cta alt" title="Chưa có file — bấm để nhắn team THÚC ĐẨY BÁN" onclick="requestDoc(${i},'${kind}')">${label}</button>`;
+    return `<button class="cta alt" title="Chưa có file — bấm để nhắn team Thúc đẩy bán" onclick="requestDoc(${i},'${kind}')">${label}</button>`;
   };
 
   const extraBtn = (kind, label, emptyHint) => L[kind]
@@ -2419,6 +2423,7 @@ function actionsHTML(p, withClose){
     <button class="cta" onclick="contactTDB(products[${i}])">💬 Liên hệ tư vấn</button>
     ${docBtn('quote', '💰 Báo giá')}
     ${docBtn('profile', '📄 Profile sản phẩm')}
+    ${L.trial ? `<button class="cta alt" onclick="openExtra(${i},'trial')">🧪 Dùng thử tool</button>` : ''}
     ${extraBtn('chatbot', '🤖 Chatbot Copilot', 'Sản phẩm chưa có chatbot riêng')}
     ${extraBtn('casestudy', '📚 Casestudy', 'Chưa có file casestudy')}
     ${withClose ? '<button class="cta alt" onclick="closeModal()">Đóng lại</button>' : ''}`;
@@ -2448,6 +2453,7 @@ const products = [
 
   {
       "name": "ID14 - Tết 2027",
+      "addedAt": "2026-11-23",
       "hook": "Own Your Tết. Define Your 2027 — hai tuyến nội dung #MySpace và #Visualizing2027 trên ID.14.",
       "kicker": "🆕 Sản phẩm mới",
       "icon": "🧧",
@@ -2471,6 +2477,7 @@ const products = [
 
   {
       "name": "Kênh14 - Tết Mùi Đủ Vị",
+      "addedAt": "2026-11-23",
       "hook": "Mùa nội dung Tết 2027 của Kênh14: ăn – chơi – đi và xem – mua – luôn, đúng lúc người trẻ sắm Tết.",
       "kicker": "🆕 Sản phẩm mới",
       "icon": "🎋",
@@ -2879,6 +2886,7 @@ const products = [
 
   {
       "name": "30 năm Chứng khoán Việt Nam",
+      "addedAt": "2026-11-09",
       "hook": "Đồng hành cùng CafeF trong hành trình 30 năm TTCK: tuyến chuyên đề, podcast và hội thảo.",
       "kicker": "🆕 Sản phẩm mới",
       "icon": "📈",
@@ -2898,8 +2906,88 @@ const products = [
       "budget": "Pack hội thảo 500 triệu (chưa gồm VAT, chưa gồm quyền lợi truyền hình; ROI ước tính 841%; KPI ~24.000 view PR, 2.000 engagement, 750.000 reach, 800.000 view video); Pack Talkshow 350 triệu; Pack tuyến bài 250 triệu.",
       "proof": "chưa có case study."
   }
+,
 
+  {
+      "name": "Event Viral Moment",
+      "addedAt": "2026-12-02",
+      "hook": "Số hóa vận hành KOL/KOC cho sự kiện: từ thiệp mời, check-in, lọc ảnh đến content cá nhân hóa và báo cáo nghiệm thu.",
+      "kicker": "🛠️ Tool mới",
+      "icon": "🎟️",
+      "price": "Tặng gói dùng thử",
+      "types": [
+          "new"
+      ],
+      "needs": [
+          "nhan-dien"
+      ],
+      "desc": "Nền tảng giúp doanh nghiệp quản lý khách mời KOL/KOC, xử lý hình ảnh, tạo nội dung cá nhân hóa và theo dõi hiệu quả truyền thông trên một quy trình thống nhất, xuyên suốt trước – trong – sau sự kiện.",
+      "why": "Số hóa toàn bộ quy trình sự kiện trên một nền tảng, giúp tăng tốc sản xuất nội dung truyền thông và có sẵn số liệu nghiệm thu sau sự kiện. Có nhân sự VCCorp hỗ trợ vận hành tool.",
+      "customer": "Doanh nghiệp/nhãn hàng tổ chức sự kiện có mời KOL/KOC và muốn kéo nội dung lan tỏa sau sự kiện.",
+      "pitch": "“Anh/chị tổ chức sự kiện có mời KOL/KOC? Một nền tảng lo từ thiệp mời, check-in QR, lọc ảnh từng khách đến content cá nhân hóa và báo cáo nghiệm thu. Athena tặng gói dùng thử để anh/chị trải nghiệm.”",
+      "package": "Xưởng thiệp và gửi email mời; quản lý khách mời, check-in QR; nạp và lọc ảnh theo từng người; tạo content cá nhân hóa theo nhân vật; gửi email cảm ơn kèm folder ảnh và hashtag gợi ý cho từng KOL; báo cáo nghiệm thu (theo dõi link bài đăng); nhân sự VCCorp hỗ trợ vận hành. Gói dùng thử: tặng 3 gói cho 3 khách hàng đầu tiên.",
+      "budget": "Chưa có bảng giá chính thức. Đang tặng gói dùng thử cho khách hàng đầu tiên.",
+      "proof": "chưa có case study."
+  },
+
+  {
+      "name": "Tool Seeding AI",
+      "addedAt": "2026-12-02",
+      "hook": "AI dựng seeding cộng đồng: viết bình luận/review như người thật, lên kịch bản thảo luận và theo dõi hiệu quả real-time.",
+      "kicker": "🛠️ Tool mới",
+      "icon": "🌱",
+      "price": "Tặng gói dùng thử",
+      "types": [
+          "new"
+      ],
+      "needs": [
+          "nhan-dien",
+          "ban-hang"
+      ],
+      "desc": "Công cụ giúp khách hàng chủ động triển khai chiến dịch tương tác cộng đồng: tìm cộng đồng mục tiêu, tạo hiệu ứng đám đông, sáng tạo nội dung bằng AI, thiết lập kịch bản tự động, theo dõi và phân tích hiệu quả. (Tên sản phẩm là tên tạm gọi.)",
+      "why": "AI không chỉ viết nội dung mà còn phân tích brief, đề xuất cộng đồng phù hợp, cá nhân hóa thông điệp theo từng nhóm đối tượng và tối ưu theo dữ liệu. Giá trị: tiết kiệm thời gian vận hành, chủ động triển khai, quản lý tập trung, đo lường minh bạch.",
+      "customer": "Nhãn hàng muốn chủ động seeding trong cộng đồng và theo dõi brand mention, reach, mức độ lên xu hướng trên Threads/TikTok.",
+      "pitch": "“Tool giúp nhãn chủ động seeding cộng đồng: AI viết bình luận, review, dựng kịch bản thảo luận tự nhiên và theo dõi brand mention, reach theo thời gian thực. Athena tặng gói dùng thử cho khách hàng đầu tiên.”",
+      "package": "Tạo và theo dõi chiến dịch theo brief; AI viết hàng trăm bình luận/review/câu hỏi, mỗi bài một văn phong; AI dựng kịch bản thảo luận giữa các tài khoản; tự động đăng bài và bình luận theo persona; dashboard real-time; monitor xu hướng Threads/TikTok. Báo cáo: sản lượng seeding, hiệu quả thương hiệu (brand mentions, reach, tương tác), hiệu suất chiến dịch. Gói dùng thử: tặng 3 gói cho 3 khách hàng đầu tiên.",
+      "budget": "Chưa có bảng giá chính thức. Đang tặng gói dùng thử cho khách hàng đầu tiên.",
+      "proof": "chưa có case study."
+  },
+
+  {
+      "name": "KOLLA",
+      "addedAt": "2026-12-02",
+      "hook": "Một hệ thống quản lý Creator Marketing: chọn KOL/KOC, giao nhiệm vụ, duyệt video 2 lớp và báo cáo hiệu quả chiến dịch.",
+      "kicker": "🛠️ Tool mới",
+      "icon": "🎬",
+      "price": "Tặng gói dùng thử",
+      "types": [
+          "new"
+      ],
+      "needs": [
+          "nhan-dien",
+          "ban-hang"
+      ],
+      "desc": "Bộ sản phẩm quản lý và tối ưu hoạt động Creator Marketing, giúp doanh nghiệp kết nối, quản lý và triển khai chiến dịch với cộng đồng KOL/KOC trên một hệ thống: từ tìm kiếm, chọn KOC, giao nhiệm vụ, quản lý nội dung, theo dõi tiến độ đến đo lường và báo cáo.",
+      "why": "Giúp doanh nghiệp mở rộng quy mô triển khai, kiểm soát chất lượng nội dung và tối ưu hiệu quả truyền thông. Điểm khác biệt: duyệt video 2 lớp với BrandSafe và AI check compliance.",
+      "customer": "Nhãn hàng triển khai Creator Marketing, chiến dịch UGC hoặc booking KOL/KOC và cần quản lý tập trung.",
+      "pitch": "“Kolla gom toàn bộ khâu làm việc với KOL/KOC vào một hệ thống: chọn người phù hợp, gợi ý kịch bản, duyệt video 2 lớp và báo cáo chiến dịch. Anh/chị có thể dùng thử miễn phí.”",
+      "package": "Xem list KOL/KOC phù hợp nhãn và đang thịnh hành; triển khai chiến dịch UGC Content; booking lẻ KOL. Tính năng nổi bật: duyệt video 2 lớp với BrandSafe và AI check compliance, gợi ý kịch bản (định hướng + hướng dẫn chi tiết) cho KOC, đánh giá/báo cáo chiến dịch. Có gói dùng thử miễn phí.",
+      "budget": "Chưa có bảng giá chính thức. Đang tặng gói dùng thử miễn phí.",
+      "proof": "chưa có case study."
+  }
 ];
+
+/* =========================================================
+   THỨ TỰ DANH MỤC: sản phẩm mới ra mắt / mới thêm vào luôn lên đầu.
+   Khi thêm sản phẩm mới, điền "addedAt": "YYYY-MM-DD" (ngày ra mắt hoặc ngày thêm).
+   Ngày càng mới càng nằm trên; cùng ngày thì giữ thứ tự trong mảng;
+   sản phẩm chưa có addedAt giữ thứ tự cũ và nằm dưới các sản phẩm có ngày.
+========================================================= */
+products.sort((x, y) => {
+  const a = x.addedAt || "", b = y.addedAt || "";
+  return a === b ? 0 : (a < b ? 1 : -1);
+});
+
 
 
   /*
@@ -3925,8 +4013,8 @@ function toggleAcc(btn){
     const core = [p.hook,p.customer,p.pitch,p.package,p.budget,p.proof];
     const missing = core.filter(fieldMissing).length;
     if(missing === 0) return {key:"ready",label:"🟢 READY TO SELL",next:"Có đủ bộ thông tin cơ bản để mang chào bán."};
-    if(missing <= 2) return {key:"support",label:"🟡 CẦN THÚC ĐẨY BÁN HỖ TRỢ",next:"Có thể đẩy bán tới nhãn, nhưng cần kéo THÚC ĐẨY BÁN vào để hoàn thiện đề xuất."};
-    return {key:"incomplete",label:"⚪ ĐANG HOÀN THIỆN",next:"Sales nên kiểm tra với THÚC ĐẨY BÁN trước khi pitch."};
+    if(missing <= 2) return {key:"support",label:"🟡 CẦN Thúc đẩy bán HỖ TRỢ",next:"Có thể đẩy bán tới nhãn, nhưng cần kéo Thúc đẩy bán vào để hoàn thiện đề xuất."};
+    return {key:"incomplete",label:"⚪ ĐANG HOÀN THIỆN",next:"Sales nên kiểm tra với Thúc đẩy bán trước khi pitch."};
   }
 
   function priceStatus(p){
